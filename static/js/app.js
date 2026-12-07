@@ -21,8 +21,8 @@ imageInput.addEventListener('change', function() {
         // Update the message
         imageMessage.textContent = 'Image added ✓';
 
-        // Disable choosing another image
-        imageInput.disabled = true;
+        // Hide the file input so the user can't choose another image.
+        imageInput.style.display = 'none';
 
         // Show the remove button
         removeButton.style.display = 'block';
@@ -43,8 +43,8 @@ removeButton.addEventListener('click', function() {
     // Reset the message
     imageMessage.textContent = 'No image selected';
 
-    // Allow the user to choose again
-    imageInput.disabled = false;
+    // Show the file input again so the user can choose a new image
+    imageInput.style.display = 'block';
 
     // Hide the remove button
     removeButton.style.display = 'none';

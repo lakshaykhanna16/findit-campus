@@ -13,7 +13,7 @@
     <h1>Edit Item Report</h1>
     <p>Update the information about your lost or found item.</p>
 
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
 
         <!-- Item Name -->
         <label for="item_name">Item Name</label>
@@ -94,6 +94,38 @@
             name="description"
             rows="4"
         >{{ item.description or '' }}</textarea>
+
+        <!-- Photo -->
+        <label for="item-image">Item Image</label>
+
+        {% if item.image_filename %}
+            <p>Current image:</p>
+            <img
+                src="{{ item.image_filename }}"
+                alt="{{ item.item_name }}"
+                style="width: 200px;"
+            >
+        {% endif %}
+
+        <input
+            type="file"
+            id="item-image"
+            name="item_image"
+            accept="image/*"
+        >
+
+        <p id="image-message">Choose a new image only if you want to change it</p>
+
+        <img
+            id="image-preview"
+            src=""
+            alt="New image preview"
+            style="display: none; width: 200px; margin-top: 10px;"
+        >
+
+        <button type="button" id="remove-image" style="display: none;">
+            Remove image
+        </button>
 
         <!-- Buttons -->
         <button type="submit">Save Changes</button>

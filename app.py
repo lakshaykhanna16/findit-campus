@@ -1,5 +1,4 @@
 import os
-from werkzeug.utils import secure_filename
 
 from dotenv import load_dotenv
 from flask import Flask, render_template, request, redirect, url_for, flash
@@ -10,11 +9,9 @@ from models import Item
 
 load_dotenv()
 
-app = Flask(__name__)
+import cloudinary.uploader
 
-app.config["UPLOAD_FOLDER"] = os.path.join(
-    app.root_path, "static", "uploads"
-)
+app = Flask(__name__)
 
 # Secret key for flash messages and sessions
 app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
@@ -84,18 +81,9 @@ def report():
         image = request.files.get("item_image")
 
         if image and image.filename != "":
-            filename = secure_filename(image.filename)
-
-            # Give the image a unique filename
-            filename = str(new_item.item_id) + "_" + filename
-
-            # Save the image
-            image.save(
-                os.path.join(app.config["UPLOAD_FOLDER"], filename)
-            )
-
-            # Save the filename in the database
-            new_item.image_filename = filename
+           
+            result = cloudinary.uploader.upload(image, folder="findit")
+            new_item.image_filename = result["secure_url"]
             db.session.commit()
 
         flash("Item reported successfully!")
@@ -126,6 +114,13 @@ def edit_item(item_id):
 
         item.description = request.form["description"]
 
+        # Did the user choose a NEW image?
+        image = request.files.get("item_image")
+
+        if image and image.filename != "":
+            result = cloudinary.uploader.upload(image, folder="findit")
+            item.image_filename = result["secure_url"]
+            
         # Save changes to database
         db.session.commit()
 
