@@ -15,11 +15,14 @@
       </div>
 
       <div class="nav-links">
-        <a href="{{url_for('home')}}" class="active">Home</a>
-        <a href="{{url_for('browse')}}">Browse Items</a>
-        <a href="{{url_for('report')}}">Report Item</a>
-      </div>
+        <a href="{{ url_for('home') }}" class="active">Home</a>
+        <a href="{{ url_for('browse') }}">Browse Items</a>
+        <a href="{{ url_for('report') }}">Report Item</a>
 
+        {% if current_user.is_authenticated and current_user.role == "admin" %}
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        {% endif %}
+      </div>
       {% if current_user.is_authenticated %}
       <form method="POST" action="{{ url_for('logout') }}" class="get-started-form">
         <button type="submit" class="get-started">↪ Logout</button>

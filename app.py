@@ -1,3 +1,4 @@
+
 import os
 
 import click
@@ -192,9 +193,43 @@ def login():
 @admin_required
 def admin_dashboard():
 
-    return render_template("dashboard.html")
+    # Total number of reported items
+    total_items = Item.query.count()
+
+    # Count lost items
+    lost_items = Item.query.filter_by(status="Lost").count()
+
+    # Count found items
+    found_items = Item.query.filter_by(status="Found").count()
+
+    # Fetch the 5 most recently reported items
+    recent_reports = (
+        Item.query
+        .order_by(Item.item_id.desc())
+        .limit(5)
+        .all()
+    )
+
+    return render_template(
+        "dashboard.html",
+        total_items=total_items,
+        lost_items=lost_items,
+        found_items=found_items,
+        recent_reports=recent_reports
+    )
 
 
+@app.route("/admin/manage")
+@admin_required
+def admin_manage():
+    all_items = Item.query.order_by(Item.item_id.desc()).all()
+    return render_template("manage.html", all_items=all_items)
+
+
+@app.route("/admin/claims")
+@admin_required
+def admin_claims():
+    return render_template("claims.html")
 # -------------------------
 # HOME PAGE
 # -------------------------
