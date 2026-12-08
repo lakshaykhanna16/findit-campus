@@ -48,10 +48,12 @@
             <span>Settings</span>
           </a>
 
-          <a href="#logout" class="nav-link logout-link" data-page="logout">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            <span>Logout</span>
-          </a>
+          <form method="POST" action="{{ url_for('logout') }}" class="logout-form">
+            <button type="submit" class="nav-link logout-link logout-button">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span>Logout</span>
+            </button>
+          </form>
         </nav>
 
         <!-- sidebar footer -->
@@ -327,19 +329,12 @@
           </div>
         </section>
 
-        <!-- LOGOUT SECTION -->
-        <section id="logout" class="page-section">
-          <div class="page-heading">
-            <h1>Logout</h1>
-            <p>End your admin session securely.</p>
-          </div>
-        </section>
       </div>
     </div>
 
     <!-- JS -->
     <script>
-      const navLinks = document.querySelectorAll(".nav-link");
+      const navLinks = document.querySelectorAll("a.nav-link[data-page]");
       const pages = document.querySelectorAll(".page-section");
 
       function showPage(pageId) {

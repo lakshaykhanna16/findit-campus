@@ -23,7 +23,11 @@
         <a href="{{url_for('report')}}">Report Item</a>
       </div>
 
-      {% if not current_user.is_authenticated %}
+      {% if current_user.is_authenticated %}
+      <form method="POST" action="{{ url_for('logout') }}" class="get-started-form">
+        <button type="submit" class="get-started">↪ Logout</button>
+      </form>
+      {% else %}
       <a href="{{ url_for('register') }}" class="get-started">👤 Get Started</a>
       {% endif %}
     </nav>
