@@ -84,7 +84,7 @@
 
               <div class="grid-info">
                 <h3>Total Items</h3>
-                <h2>124</h2>
+                <h2>{{ total_items }}</h2>
               </div>
             </div>
 
@@ -96,7 +96,7 @@
 
               <div class="grid-info">
                 <h3>Lost Items</h3>
-                <h2>46</h2>
+                <h2>{{ lost_items }}</h2>
               </div>
             </div>
 
@@ -108,7 +108,7 @@
 
               <div class="grid-info">
                 <h3>Found Items</h3>
-                <h2>78</h2>
+                <h2>{{ found_items }}</h2>
               </div>
             </div>
 
@@ -120,7 +120,7 @@
 
               <div class="grid-info">
                 <h3>Pending</h3>
-                <h2>12</h2>
+                <h2>0</h2>
               </div>
             </div>
           </div>
@@ -147,29 +147,21 @@
                   <th>Status</th>
                 </tr>
 
+                {% for item in recent_reports %}
                 <tr>
-                  <td>Water Bottle</td>
-                  <td>Others</td>
-                  <td>Lost</td>
-                  <td>Dec 08</td>
-                  <td>Active</td>
+                  <td>{{ item.item_name }}</td>
+                  <td>{{ item.category }}</td>
+                  <td>{{ item.status }}</td>
+                  <td>
+                    {{ item.date.strftime('%b %d') if item.date else 'N/A' }}
+                  </td>
+                  <td>{{ item.status }}</td>
                 </tr>
-
+                {% else %}
                 <tr>
-                  <td>Water Bottle</td>
-                  <td>Others</td>
-                  <td>Lost</td>
-                  <td>Dec 08</td>
-                  <td>Active</td>
+                  <td colspan="5">No reports found.</td>
                 </tr>
-
-                <tr>
-                  <td>efhshsgfeargejfhwekhfdeahdgah</td>
-                  <td>dsfvkgergjerg</td>
-                  <td>kvjwejfhewhfe</td>
-                  <td>jbjjefhewhfwhrdhwf</td>
-                  <td>fwehfwefaeufhe</td>
-                </tr>
+                {% endfor %}
               </table>
             </div>
 
