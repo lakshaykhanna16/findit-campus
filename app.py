@@ -143,7 +143,7 @@ def register():
 @app.route("/login", methods=["GET", "POST"])
 def login():
 
-    # Redirect already logged-in users to the correct page
+    # If already logged in, redirect according to role
     if current_user.is_authenticated:
 
         if current_user.role == "admin":
@@ -156,24 +156,30 @@ def login():
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
 
-        # Find the account using email
+        # Find the account
         user = User.query.filter_by(email=email).first()
 
-        # Verify email and password
+        # Verify credentials
         if user and user.check_password(password):
 
             login_user(user)
 
             flash("Login successful!", "success")
 
-            # Redirect according to account role
+            # Admins always go to their dashboard
             if user.role == "admin":
                 return redirect(url_for("admin_dashboard"))
+
+            # Students return to the page they originally requested
+            next_page = request.args.get("next")
+
+            if next_page and next_page.startswith("/") and not next_page.startswith("//"):
+                return redirect(next_page)
 
             return redirect(url_for("home"))
 
         flash("Invalid email or password.", "error")
-        return redirect(url_for("login"))
+        return redirect(url_for("login", next=request.args.get("next")))
 
     return render_template("login.html")
 
