@@ -1,22 +1,29 @@
 import os
 
 import click
+import cloudinary.uploader
+
 from dotenv import load_dotenv
 from flask import Flask, render_template, request, redirect, url_for, flash, abort
-from flask_login import LoginManager, login_user, logout_user, login_required, current_user
+from flask_login import (
+    LoginManager,
+    login_user,
+    logout_user,
+    login_required,
+    current_user
+)
 from functools import wraps
 from datetime import datetime
-
 
 from extensions import db
 from models import Item, User
 
-load_dotenv()
 
-import cloudinary.uploader
+load_dotenv()
 
 app = Flask(__name__)
 
+# Flask-Login configuration
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "login"
@@ -41,17 +48,20 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     "pool_pre_ping": True,
-
     "pool_recycle": 300,
 }
 
 # Initialise database
 db.init_app(app)
 
+
+# Load the logged-in user
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.get(User, int(user_id))
 
+
+# Restrict a route to admin users only
 def admin_required(view_function):
 
     @wraps(view_function)
@@ -65,28 +75,32 @@ def admin_required(view_function):
 
     return decorated_function
 
+
 # Create database tables
 with app.app_context():
     db.create_all()
-    
-    
+
+
+# -------------------------
+# STUDENT REGISTRATION
+# -------------------------
+
 @app.route("/register", methods=["GET", "POST"])
 def register():
 
     if request.method == "POST":
 
-        # Get data submitted through the registration form
         name = request.form.get("name", "").strip()
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
         confirm_password = request.form.get("confirm_password", "")
 
-        # Check that all fields are filled
+        # Check whether all fields are filled
         if not name or not email or not password or not confirm_password:
             flash("Please fill in all fields.", "error")
             return redirect(url_for("register"))
 
-        # Check whether both passwords match
+        # Check whether passwords match
         if password != confirm_password:
             flash("Passwords do not match.", "error")
             return redirect(url_for("register"))
@@ -96,14 +110,14 @@ def register():
             flash("Password must be at least 8 characters long.", "error")
             return redirect(url_for("register"))
 
-        # Check whether this email is already registered
+        # Check whether email is already registered
         existing_user = User.query.filter_by(email=email).first()
 
         if existing_user:
             flash("An account with this email already exists.", "error")
             return redirect(url_for("register"))
 
-        # Create a new student account
+        # Create a student account
         new_user = User(
             name=name,
             email=email,
@@ -113,7 +127,6 @@ def register():
         # Hash the password before storing it
         new_user.set_password(password)
 
-        # Save the new user in the database
         db.session.add(new_user)
         db.session.commit()
 
@@ -123,23 +136,40 @@ def register():
     return render_template("register.html")
 
 
+# -------------------------
+# SHARED LOGIN (STUDENT + ADMIN)
+# -------------------------
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
+
+    # Redirect already logged-in users to the correct page
+    if current_user.is_authenticated:
+
+        if current_user.role == "admin":
+            return redirect(url_for("admin_dashboard"))
+
+        return redirect(url_for("home"))
 
     if request.method == "POST":
 
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
 
-        # Find the user using their email
+        # Find the account using email
         user = User.query.filter_by(email=email).first()
 
-        # Check whether the user exists and password is correct
+        # Verify email and password
         if user and user.check_password(password):
 
             login_user(user)
 
             flash("Login successful!", "success")
+
+            # Redirect according to account role
+            if user.role == "admin":
+                return redirect(url_for("admin_dashboard"))
+
             return redirect(url_for("home"))
 
         flash("Invalid email or password.", "error")
@@ -147,16 +177,42 @@ def login():
 
     return render_template("login.html")
 
+
+# -------------------------
+# ADMIN DASHBOARD
+# -------------------------
+
+@app.route("/admin/dashboard")
+@admin_required
+def admin_dashboard():
+
+    return render_template("dashboard.html")
+
+
+# -------------------------
+# HOME PAGE
+# -------------------------
+
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
+# -------------------------
+# BROWSE ITEMS
+# -------------------------
+
 @app.route("/browse")
 def browse():
+
     items = Item.query.all()
+
     return render_template("browse.html", items=items)
 
+
+# -------------------------
+# REPORT AN ITEM
+# -------------------------
 
 @app.route("/report", methods=["GET", "POST"])
 @login_required
@@ -168,12 +224,14 @@ def report():
         category = request.form.get("category")
         status = request.form.get("status")
         location = request.form.get("location")
+
         date = datetime.strptime(
             request.form.get("date"), "%Y-%m-%d"
         ).date()
+
         description = request.form.get("description")
 
-        # Create the item first
+        # Create the item
         new_item = Item(
             item_name=item_name,
             category=category,
@@ -186,78 +244,91 @@ def report():
         db.session.add(new_item)
         db.session.commit()
 
-        # Get the uploaded image
+        # Upload image if provided
         image = request.files.get("item_image")
 
         if image and image.filename != "":
-           
-            result = cloudinary.uploader.upload(image, folder="findit")
+
+            result = cloudinary.uploader.upload(
+                image,
+                folder="findit"
+            )
+
             new_item.image_filename = result["secure_url"]
             db.session.commit()
 
         flash("Item reported successfully!")
         return redirect(url_for("browse"))
 
-    # GET request: show the empty report form
     return render_template("report.html")
+
+
+# -------------------------
+# EDIT ITEM (ADMIN ONLY)
+# -------------------------
 
 @app.route("/edit/<int:item_id>", methods=["GET", "POST"])
 @admin_required
 def edit_item(item_id):
-    # Find the item using its unique ID
+
+    # Find the item using its ID
     item = Item.query.get_or_404(item_id)
 
     if request.method == "POST":
 
-        # Update the existing item's information
         item.item_name = request.form["item_name"]
         item.category = request.form["category"]
         item.status = request.form["status"]
         item.location = request.form["location"]
 
-        # Convert submitted date string into Python date
         item.date = datetime.strptime(
             request.form["date"], "%Y-%m-%d"
         ).date()
 
         item.description = request.form["description"]
 
-        # Did the user choose a NEW image?
+        # Check whether a new image was uploaded
         image = request.files.get("item_image")
 
         if image and image.filename != "":
-            result = cloudinary.uploader.upload(image, folder="findit")
+
+            result = cloudinary.uploader.upload(
+                image,
+                folder="findit"
+            )
+
             item.image_filename = result["secure_url"]
-            
-        # Save changes to database
+
         db.session.commit()
 
         flash("Item updated successfully!", "success")
 
         return redirect(url_for("browse"))
 
-    # Display the edit form with existing information
     return render_template("edit.html", item=item)
 
+
+# -------------------------
+# DELETE ITEM (ADMIN ONLY)
+# -------------------------
 
 @app.route("/delete/<int:item_id>", methods=["POST"])
 @admin_required
 def delete_item(item_id):
 
-    # Find the item using its ID
     item = Item.query.get_or_404(item_id)
 
-    # Delete the item from the database
     db.session.delete(item)
-
-    # Save the deletion
     db.session.commit()
 
-    # Show success message
     flash("Item deleted successfully!", "success")
 
-    # Return to Browse Items
     return redirect(url_for("browse"))
+
+
+# -------------------------
+# LOGOUT
+# -------------------------
 
 @app.route("/logout", methods=["POST"])
 @login_required
@@ -269,11 +340,17 @@ def logout():
 
     return redirect(url_for("login"))
 
+
+# -------------------------
+# CREATE ADMIN ACCOUNT (CLI)
+# -------------------------
+
 @app.cli.command("create-admin")
 def create_admin():
 
     name = click.prompt("Admin name")
     email = click.prompt("Admin email").strip().lower()
+
     password = click.prompt(
         "Admin password",
         hide_input=True,
@@ -283,20 +360,26 @@ def create_admin():
     user = User.query.filter_by(email=email).first()
 
     if user:
+
         user.role = "admin"
         user.set_password(password)
+
     else:
+
         user = User(
             name=name,
             email=email,
             role="admin"
         )
+
         user.set_password(password)
+
         db.session.add(user)
 
     db.session.commit()
 
     click.echo("Admin account created successfully!")
+
 
 if __name__ == "__main__":
     app.run(debug=True)
