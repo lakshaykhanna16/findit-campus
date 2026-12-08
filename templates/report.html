@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 
-{%block title%}FindIt | Report Items{%endblock%}
+{% block title %}FindIt | Report Items{% endblock %}
 
-{%block extra_css%}
-    <link rel="stylesheet" href="{{url_for('static', filename='css/report-items.css')}}"/>
-{%endblock%}
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/report.css') }}" />
+{% endblock %}
 
 {%block content%}
     <!-- navbar -->
@@ -23,7 +23,9 @@
         <a href="{{url_for('report')}}" class="active">Report Items</a>
       </div>
 
-      <a href="" class="get-started"> 👤 Get Started </a>
+      {% if not current_user.is_authenticated %}
+      <a href="{{ url_for('register') }}" class="get-started">👤 Get Started</a>
+      {% endif %}
     </nav>
 
     <!-- main -->

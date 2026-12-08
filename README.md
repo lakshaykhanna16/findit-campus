@@ -64,8 +64,9 @@ findit-campus/
 ├── templates/
 │   ├── base.html
 │   ├── index.html
-│   ├── browse-items.html
-│   └── report-items.html
+│   ├── browse.html
+│   ├── edit.html
+│   └── report.html
 └── static/
     ├── css/
     ├── js/
