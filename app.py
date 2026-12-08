@@ -1,3 +1,4 @@
+
 import os
 
 import click
@@ -217,6 +218,18 @@ def admin_dashboard():
         recent_reports=recent_reports
     )
 
+
+@app.route("/admin/manage")
+@admin_required
+def admin_manage():
+    all_items = Item.query.order_by(Item.item_id.desc()).all()
+    return render_template("manage.html", all_items=all_items)
+
+
+@app.route("/admin/claims")
+@admin_required
+def admin_claims():
+    return render_template("claims.html")
 # -------------------------
 # HOME PAGE
 # -------------------------

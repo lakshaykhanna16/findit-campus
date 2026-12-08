@@ -4,382 +4,102 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FindIt | Admin Dashboard</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    />
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
   </head>
-
   <body>
-    <!-- ADMIN DASBOARD -->
     <div class="admin-main">
-      <!-- LEFT PANEL -->
-      <div class="admin-sidebar">
-        <!-- findit logo -->
+      <aside class="admin-sidebar">
         <div class="logo">
           <i class="fa-solid fa-location-dot"></i>
-          <span>
-            <b>FindIt</b>
-            <small>Campus Lost &amp; Found</small>
-          </span>
+          <span><b>FindIt</b><small>Campus Lost &amp; Found</small></span>
         </div>
 
-        <!-- SIDEBAR NAV -->
         <nav class="sidebar-nav">
-          <a href="#dashboard" class="nav-link active" data-page="dashboard">
-            <i class="fa-solid fa-house"></i>
-            <span>Dashboard</span>
-          </a>
-
-          <a href="#manage-items" class="nav-link" data-page="manage-items">
-            <i class="fa-solid fa-cube"></i>
-            <span>Manage Items</span>
-          </a>
-
-          <a href="#claims" class="nav-link" data-page="claims">
-            <i class="fa-solid fa-clipboard-check"></i>
-            <span>Claims &amp; Requests</span>
-          </a>
-
-          <a href="#settings" class="nav-link" data-page="settings">
-            <i class="fa-solid fa-gear"></i>
-            <span>Settings</span>
-          </a>
-
+          <a href="{{ url_for('home') }}" class="nav-link">
+            <i class="fa-solid fa-house"></i><span>Visit Home</span></a>
+          <a href="{{ url_for('browse') }}" class="nav-link">
+            <i class="fa-solid fa-magnifying-glass"></i><span>Browse Items</span></a>
+          <a href="{{ url_for('report') }}" class="nav-link">
+            <i class="fa-solid fa-plus-circle"></i><span>Report an Item</span></a>
+          <a href="{{ url_for('admin_dashboard') }}" class="nav-link active">
+            <i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a>
+          <a href="{{ url_for('admin_manage') }}" class="nav-link">
+            <i class="fa-solid fa-cube"></i><span>Manage Items</span></a>
+          <a href="{{ url_for('admin_claims') }}" class="nav-link">
+            <i class="fa-solid fa-clipboard-check"></i><span>Claims &amp; Requests</span></a>
           <form method="POST" action="{{ url_for('logout') }}" class="logout-form">
-            <button type="submit" class="nav-link logout-link logout-button">
-              <i class="fa-solid fa-right-from-bracket"></i>
-              <span>Logout</span>
-            </button>
+            <button type="submit" class="nav-link logout-link logout-button"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
           </form>
         </nav>
 
-        <!-- sidebar footer -->
-        <div class="sidebar-footer">
-          <p>Helping campus belongings find their way home</p>
-          <i class="fa-regular fa-heart"></i>
-        </div>
-      </div>
+        <div class="sidebar-footer"><p>Helping campus belongings find their way home</p><i class="fa-regular fa-heart"></i></div>
+      </aside>
 
-      <!-- RIGHT SIDE -->
-      <!-- MAIN CONTENT -->
-      <div class="admin-content">
-        <!-- DASHBOARD SECTION -->
-        <!-- heading -->
-        <section id="dashboard" class="page-section active">
-          <div class="page-heading">
-            <h1>Admin Dashboard</h1>
-            <p>Welcome back! Here's what's happening with FindIt.</p>
-          </div>
+      <main class="admin-content">
+        <div class="page-heading"><h1>Admin Dashboard</h1><p>Welcome back! Here's what's happening with FindIt.</p></div>
 
-          <!-- grids -->
-          <div class="grid">
-            <!-- total items -->
-            <div class="grid-card">
-              <div class="grid-icon total-icon">
-                <i class="fa-solid fa-cube"></i>
-              </div>
-
-              <div class="grid-info">
-                <h3>Total Items</h3>
-                <h2>{{ total_items }}</h2>
-              </div>
+        <div class="grid">
+          <div class="grid-card">
+            <div class="grid-icon total-icon">
+              <i class="fa-solid fa-cube"></i>
             </div>
-
-            <!-- lost items -->
-            <div class="grid-card">
-              <div class="grid-icon lost-icon">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-              </div>
-
-              <div class="grid-info">
-                <h3>Lost Items</h3>
-                <h2>{{ lost_items }}</h2>
-              </div>
-            </div>
-
-            <!-- found items-->
-            <div class="grid-card">
-              <div class="grid-icon found-icon">
-                <i class="fa-solid fa-check"></i>
-              </div>
-
-              <div class="grid-info">
-                <h3>Found Items</h3>
-                <h2>{{ found_items }}</h2>
-              </div>
-            </div>
-
-            <!-- pending claim -->
-            <div class="grid-card">
-              <div class="grid-icon pending-icon">
-                <i class="fa-regular fa-clock"></i>
-              </div>
-
-              <div class="grid-info">
-                <h3>Pending</h3>
-                <h2>0</h2>
-              </div>
+            <div class="grid-info">
+              <h3>Total Items</h3>
+              <h2>{{ total_items }}</h2>
             </div>
           </div>
-
-          <!-- dashboard footer -->
-          <div class="dashboard-bottom">
-            <!-- recent reports -->
-            <div class="reports">
-              <div class="heading">
-                <div>
-                  <h2>Recent Reports</h2>
-                  <p>Latest lost and found submissions</p>
+          <div class="grid-card">
+            <div class="grid-icon lost-icon">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+                <div class="grid-info">
+                  <h3>Lost Items</h3>
+                  <h2>{{ lost_items }}</h2>
                 </div>
-
-                <a href="#" onclick="showPage('manage-items')">View All →</a>
               </div>
-              <!-- table -->
-              <table>
-                <tr>
-                  <th>Item</th>
-                  <th>Category</th>
-                  <th>Type</th>
-                  <th>Date</th>
-                  <th>Status</th>
-                </tr>
-
-                {% for item in recent_reports %}
-                <tr>
-                  <td>{{ item.item_name }}</td>
-                  <td>{{ item.category }}</td>
-                  <td>{{ item.status }}</td>
-                  <td>
-                    {{ item.date.strftime('%b %d') if item.date else 'N/A' }}
-                  </td>
-                  <td>{{ item.status }}</td>
-                </tr>
-                {% else %}
-                <tr>
-                  <td colspan="5">No reports found.</td>
-                </tr>
-                {% endfor %}
-              </table>
+          <div class="grid-card">
+            <div class="grid-icon found-icon">
+              <i class="fa-solid fa-check"></i>
             </div>
-
-            <!-- quick actions -->
-            <div class="quick-actions">
-              <h2>Quick Actions</h2>
-
-              <button onclick="showPage('manage-items', this)">
-                <i class="fa-solid fa-cube"></i>
-                View All Items →
-              </button>
-
-              <button onclick="showPage('claims', this)">
-                <i class="fa-solid fa-clipboard-check"></i>
-                Review Claims →
-              </button>
+            <div class="grid-info">
+              <h3>Found Items</h3>
+              <h2>{{ found_items }}</h2>
             </div>
           </div>
-        </section>
-
-        <!-- MANAGE ITEMS SECTION -->
-        <section id="manage-items" class="page-section">
-          <div class="page-heading">
-            <h1>Manage Items</h1>
-            <p>View and manage all reported lost and found items.</p>
-          </div>
-
-          <!-- search and filters -->
-          <div class="item">
-            <input
-              type="text"
-              id="searchItem"
-              placeholder="Search item by name..."
-            />
-
-            <select id="typeFilter">
-              <option value="all">All Types</option>
-              <option value="Lost">Lost Items</option>
-              <option value="Found">Found Items</option>
-            </select>
-
-            <select id="categoryFilter">
-              <option value="all">All Categories</option>
-              <option value="Electronics">Electronics</option>
-              <option value="Bags">Bags</option>
-              <option value="Accessories">Accessories</option>
-              <option value="Others">Others</option>
-            </select>
-          </div>
-
-          <!-- items table -->
-          <div class="items-table">
-            <h2>All Reported Items</h2>
-
-            <table>
-              <tr>
-                <th>Item</th>
-                <th>Category</th>
-                <th>Type</th>
-                <th>Reported By</th>
-                <th>Date</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-
-              <tr>
-                <td>Blue Backpack</td>
-                <td>Bags</td>
-                <td>Lost</td>
-                <td>Rahul</td>
-                <td>Dec 08</td>
-                <td>Active</td>
-                <td><button onclick="openPopup()">View</button></td>
-              </tr>
-
-              <tr>
-                <td>Blue Backpack</td>
-                <td>Bags</td>
-                <td>Lost</td>
-                <td>Rahul</td>
-                <td>Dec 08</td>
-                <td>Active</td>
-                <td><button onclick="openPopup()">View</button></td>
-              </tr>
-
-              <tr>
-                <td>Red Backpackfvkdjbtrgjtrgerledgerkg</td>
-                <td>BagsgdkrgkgtrkgtrgWR</td>
-                <td>LostFGEWGWEGWEWGERGRGRGTR</td>
-                <td>RahulTRRRRRRRRRRRRRRRRRRRR</td>
-                <td>Dec 08BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB</td>
-                <td>ActiveB32QEWESDWEFSDREFSDVVVVVVVV</td>
-                <td><button onclick="openPopup()">View</button></td>
-              </tr>
-            </table>
-          </div>
-        </section>
-
-        <!-- view item popup -->
-        <div class="item-popup" id="itemPopup">
-          <div class="popup-content">
-            <div class="popup-heading">
-              <h2>Item Details</h2>
-              <button class="close-popup" onclick="closePopup()">
-                &times;
-              </button>
+          <div class="grid-card">
+            <div class="grid-icon pending-icon">
+              <i class="fa-regular fa-clock"></i>
             </div>
-
-            <div class="popup-item">
-              <img id="popupImage" src="" alt="Item Image" />
-
-              <div>
-                <h3 id="popupName"></h3>
-                <p id="popupType"></p>
-                <span id="popupId"></span>
-              </div>
-            </div>
-
-            <div class="popup-info">
-              <h3>Item Information</h3>
-              <p><strong>Category:</strong> <span id="popupCategory"></span></p>
-              <p><strong>Status:</strong> <span id="popupStatus"></span></p>
-              <p><strong>Date:</strong> <span id="popupDate"></span></p>
-              <p><strong>Location:</strong> <span id="popupLocation"></span></p>
-            </div>
-
-            <div class="popup-description">
-              <h3>Description</h3>
-              <p id="popupDescription"></p>
-            </div>
-
-            <div class="popup-reporter">
-              <h3>Reported By</h3>
-              <p id="popupReporter"></p>
-            </div>
-
-            <div class="popup-actions">
-              <button class="resolve-btn">Mark as Resolved</button>
-              <button class="delete-btn">Delete Item</button>
-            </div>
-          </div>
+            <div class="grid-info">
+              <h3>Pending</h3><h
+              2>0</h2></
+              div></
+              div>
         </div>
 
-        <!-- CLAIMS & REQUESTS SECTION -->
-        <section id="claims" class="page-section">
-          <div class="page-heading">
-            <h1>Claims &amp; Requests</h1>
-            <p>Review and manage item claims.</p>
-          </div>
-        </section>
+        <div class="dashboard-bottom">
+          <section class="reports">
+            <div class="heading"><div><h2>Recent Reports</h2><p>Latest lost and found submissions</p></div><a href="{{ url_for('admin_manage') }}">View All →</a></div>
+            <table>
+              <thead><tr><th>Item</th><th>Category</th><th>Type</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody>
+                {% for item in recent_reports %}
+                <tr><td>{{ item.item_name }}</td><td>{{ item.category }}</td><td>{{ item.status }}</td><td>{{ item.date.strftime('%b %d') if item.date else 'N/A' }}</td><td>{{ item.status }}</td></tr>
+                {% else %}
+                <tr><td colspan="5">No reports found.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </section>
 
-        <!-- SETTINGS SECTION -->
-        <section id="settings" class="page-section">
-          <div class="page-heading">
-            <h1>Settings</h1>
-            <p>Manage your admin account settings.</p>
-          </div>
-        </section>
-
-      </div>
+          <section class="quick-actions">
+            <h2>Quick Actions</h2>
+            <button type="button" onclick="window.location.href='{{ url_for('admin_manage') }}'"><i class="fa-solid fa-cube"></i>View All Items →</button>
+            <button type="button" onclick="window.location.href='{{ url_for('admin_claims') }}'"><i class="fa-solid fa-clipboard-check"></i>Review Claims →</button>
+          </section>
+        </div>
+      </main>
     </div>
-
-    <!-- JS -->
-    <script>
-      const navLinks = document.querySelectorAll("a.nav-link[data-page]");
-      const pages = document.querySelectorAll(".page-section");
-
-      function showPage(pageId) {
-        pages.forEach((page) => {
-          page.classList.remove("active");
-        });
-
-        document.getElementById(pageId).classList.add("active");
-
-        navLinks.forEach((link) => {
-          link.classList.remove("active");
-
-          if (link.dataset.page === pageId) {
-            link.classList.add("active");
-          }
-        });
-
-        history.pushState(null, "", "#" + pageId);
-      }
-
-      navLinks.forEach((link) => {
-        link.addEventListener("click", function (event) {
-          event.preventDefault();
-          showPage(this.dataset.page);
-        });
-      });
-      // back
-      window.onpopstate = function () {
-        let pageId = location.hash.replace("#", "") || "dashboard";
-
-        pages.forEach((page) => {
-          page.classList.remove("active");
-        });
-
-        document.getElementById(pageId).classList.add("active");
-
-        navLinks.forEach((link) => {
-          link.classList.remove("active");
-
-          if (link.dataset.page === pageId) {
-            link.classList.add("active");
-          }
-        });
-      };
-      // manage pop up view
-      function openPopup() {
-        document.getElementById("itemPopup").style.display = "flex";
-      }
-
-      // manage pop up close
-      function closePopup() {
-        document.getElementById("itemPopup").style.display = "none";
-      }
-    </script>
   </body>
 </html>
