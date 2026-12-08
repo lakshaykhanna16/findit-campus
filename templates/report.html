@@ -23,7 +23,9 @@
         <a href="{{url_for('report')}}" class="active">Report Items</a>
       </div>
 
-      <a href="" class="get-started"> 👤 Get Started </a>
+      {% if not current_user.is_authenticated %}
+      <a href="{{ url_for('register') }}" class="get-started">👤 Get Started</a>
+      {% endif %}
     </nav>
 
     <!-- main -->

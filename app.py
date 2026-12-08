@@ -1,10 +1,12 @@
 import os
 
+import click
 from dotenv import load_dotenv
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, abort
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
-
+from functools import wraps
 from datetime import datetime
+
 
 from extensions import db
 from models import Item, User
@@ -49,6 +51,19 @@ db.init_app(app)
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.get(User, int(user_id))
+
+def admin_required(view_function):
+
+    @wraps(view_function)
+    @login_required
+    def decorated_function(*args, **kwargs):
+
+        if current_user.role != "admin":
+            abort(403)
+
+        return view_function(*args, **kwargs)
+
+    return decorated_function
 
 # Create database tables
 with app.app_context():
@@ -186,10 +201,9 @@ def report():
     # GET request: show the empty report form
     return render_template("report.html")
 
-
 @app.route("/edit/<int:item_id>", methods=["GET", "POST"])
+@admin_required
 def edit_item(item_id):
-
     # Find the item using its unique ID
     item = Item.query.get_or_404(item_id)
 
@@ -227,6 +241,7 @@ def edit_item(item_id):
 
 
 @app.route("/delete/<int:item_id>", methods=["POST"])
+@admin_required
 def delete_item(item_id):
 
     # Find the item using its ID
@@ -253,6 +268,35 @@ def logout():
     flash("You have been logged out successfully.", "success")
 
     return redirect(url_for("login"))
+
+@app.cli.command("create-admin")
+def create_admin():
+
+    name = click.prompt("Admin name")
+    email = click.prompt("Admin email").strip().lower()
+    password = click.prompt(
+        "Admin password",
+        hide_input=True,
+        confirmation_prompt=True
+    )
+
+    user = User.query.filter_by(email=email).first()
+
+    if user:
+        user.role = "admin"
+        user.set_password(password)
+    else:
+        user = User(
+            name=name,
+            email=email,
+            role="admin"
+        )
+        user.set_password(password)
+        db.session.add(user)
+
+    db.session.commit()
+
+    click.echo("Admin account created successfully!")
 
 if __name__ == "__main__":
     app.run(debug=True)
