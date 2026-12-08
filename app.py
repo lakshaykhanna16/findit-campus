@@ -344,7 +344,7 @@ def edit_item(item_id):
 
         flash("Item updated successfully!", "success")
 
-        return redirect(url_for("browse"))
+        return redirect(url_for("admin_manage"))
 
     return render_template("edit.html", item=item)
 
@@ -364,7 +364,7 @@ def delete_item(item_id):
 
     flash("Item deleted successfully!", "success")
 
-    return redirect(url_for("browse"))
+    return redirect(url_for("admin_manage"))
 
 
 # -------------------------

@@ -26,31 +26,31 @@
         >
 
         <!-- Category -->
-        <label for="category">Category</label>
-        <select id="category" name="category" required>
 
+        <label for="category">Category</label>
+
+        <select id="category" name="category" required>
             <option value="">Select Category</option>
 
-            <option value="Wallets"
-                {% if item.category == "Wallets" %}selected{% else %}{% endif %}>
-                Wallets
+            <option value="Electronics"
+                {% if item.category == "Electronics" %}selected{% endif %}>
+                Electronics
             </option>
 
-            <option value="Pens"
-                {% if item.category == "Pens" %}selected{% else %}{% endif %}>
-                Pens
+            <option value="Bags"
+                {% if item.category == "Bags" %}selected{% endif %}>
+                Bags
             </option>
 
-            <option value="Books"
-                {% if item.category == "Books" %}selected{% else %}{% endif %}>
-                Books
+            <option value="Accessories"
+                {% if item.category == "Accessories" %}selected{% endif %}>
+                Accessories
             </option>
 
-            <option value="Other"
-                {% if item.category == "Other" %}selected{% else %}{% endif %}>
-                Other
+            <option value="Others"
+                {% if item.category == "Others" %}selected{% endif %}>
+                Others
             </option>
-
         </select>
 
         <!-- Status -->
