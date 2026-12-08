@@ -1,0 +1,167 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FindIT | Create Account</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/register.css') }}"
+    >
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <!-- LEFT SECTION -->
+        <div class="register-left">
+
+            <div class="logo">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>
+                    <b>FindIT</b>
+                    <small>Campus Lost &amp; Found</small>
+                </span>
+            </div>
+
+            <div class="welcome-text">
+                <h1>Join Our Campus Community!</h1>
+
+                <p>
+                    Create your account and help reunite
+                    students with their lost belongings.
+                    Together, we make our campus a better place.
+                </p>
+            </div>
+
+            <div class="register-illustration">
+                <i class="fa-solid fa-handshake-angle"></i>
+            </div>
+
+            <p class="left-footer">
+                Find It. Claim It. Keep Our Campus Together.
+            </p>
+
+        </div>
+
+        <!-- RIGHT SECTION -->
+        <div class="register-right">
+
+            <div class="register-form">
+
+                <div class="form-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+
+                <h2>Create Your Account</h2>
+
+                <p class="form-subtitle">
+                    Join FindIT to report and recover lost belongings.
+                </p>
+
+                <!-- FLASH MESSAGES -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for category, message in messages %}
+                        <p class="flash-message {{ category }}">
+                            {{ message }}
+                        </p>
+                    {% endfor %}
+                {% endwith %}
+
+                <!-- REGISTRATION FORM -->
+                <form method="POST" action="{{ url_for('register') }}">
+
+                    <div class="input-group">
+                        <label for="name">Full Name</label>
+
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user"></i>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your full name"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Password</label>
+
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                minlength="8"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="confirm_password">Confirm Password</label>
+
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                            <input
+                                type="password"
+                                id="confirm_password"
+                                name="confirm_password"
+                                placeholder="Confirm your password"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <button type="submit" class="register-button">
+                        CREATE ACCOUNT
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+                <p class="login-text">
+                    Already have an account?
+                    <a href="{{ url_for('login') }}">Login here</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

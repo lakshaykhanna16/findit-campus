@@ -1,8 +1,8 @@
 from extensions import db
-
+from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
 
-class User(db.Model):
+class User(UserMixin, db.Model):
     __tablename__ = "users"
 
     user_id = db.Column(db.Integer, primary_key=True)
@@ -16,6 +16,9 @@ class User(db.Model):
     role = db.Column(db.String(20), nullable=False, default="user")
 
     created_at = db.Column(db.DateTime, server_default=db.func.now())
+    
+    def get_id(self):
+        return str(self.user_id)
 
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)

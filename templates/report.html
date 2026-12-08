@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 
-{%block title%}FindIt | Report Items{%endblock%}
+{% block title %}FindIt | Report Items{% endblock %}
 
-{%block extra_css%}
-    <link rel="stylesheet" href="{{url_for('static', filename='css/report-items.css')}}"/>
-{%endblock%}
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/report.css') }}" />
+{% endblock %}
 
 {%block content%}
     <!-- navbar -->

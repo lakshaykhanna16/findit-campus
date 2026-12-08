@@ -1,0 +1,130 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>FindIT | Login</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/login.css') }}"
+    />
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- LEFT SECTION -->
+        <div class="login-left">
+
+            <div class="logo">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>
+                    <b>FindIT</b>
+                    <small>Campus Lost &amp; Found</small>
+                </span>
+            </div>
+
+            <div class="welcome-text">
+                <h1>Welcome Back!</h1>
+                <p>
+                    Helping our campus community reconnect
+                    with their lost belongings, one item at a time.
+                </p>
+            </div>
+
+            <div class="shield">
+                <img
+                    src="{{ url_for('static', filename='images/shield.png') }}"
+                    alt="FindIT illustration"
+                />
+            </div>
+
+            <p class="left-footer">
+                Find It. Claim It. Keep Our Campus Together.
+            </p>
+
+        </div>
+
+        <!-- RIGHT SECTION -->
+        <div class="login-right">
+
+            <div class="login-part">
+
+                <div class="right-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <h2>Welcome to FindIT</h2>
+                <p>Sign in to your campus account</p>
+
+                <!-- FLASH MESSAGES -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for category, message in messages %}
+                        <p class="flash-message">{{ message }}</p>
+                    {% endfor %}
+                {% endwith %}
+
+                <!-- LOGIN FORM -->
+                <form method="POST" action="{{ url_for('login') }}">
+
+                    <div class="input-boxes">
+                        <label for="email">Email Address</label>
+
+                        <div class="input-box">
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <div class="input-boxes">
+                        <label for="password">Password</label>
+
+                        <div class="input-box">
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        LOGIN
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+                <p>
+                    Don't have an account?
+                    <a href="{{ url_for('register') }}">Create an account</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
