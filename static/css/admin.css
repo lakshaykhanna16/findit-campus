@@ -95,6 +95,19 @@ body {
   margin-top: 15px;
 }
 
+.logout-form {
+  margin: 0;
+}
+
+.logout-button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 /* hover effect */
 .nav-link:hover {
   background-color: #2465a0;
