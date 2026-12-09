@@ -1,13 +1,12 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FindIt | Manage Items</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+{% extends "base.html" %}
+
+{% block title %}FindIt | Manage Items{% endblock %}
+
+{% block extra_css %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
-  </head>
-  <body>
+{% endblock %}
+
+{% block content %}
     <div class="admin-main">
       <aside class="admin-sidebar">
         <div class="logo"><i class="fa-solid fa-location-dot"></i><span><b>FindIt</b><small>Campus Lost &amp; Found</small></span></div>
@@ -81,6 +80,9 @@
       </main>
     </div>
 
+{% endblock %}
+
+{% block extra_js %}
     <script>
       const searchInput = document.getElementById("searchItem");
       const typeFilter = document.getElementById("typeFilter");
@@ -129,6 +131,4 @@
       categoryFilter.addEventListener("change", filterItems);
 
     </script>
-
-  </body>
-</html>
+{% endblock %}

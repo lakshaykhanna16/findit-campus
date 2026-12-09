@@ -12,14 +12,17 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body>
+    {% block flash_messages %}
     {% if get_flashed_messages() %}
         <p class="flash-message">
             {{ get_flashed_messages()[0] }}
         </p>
     {% endif %}
+    {% endblock %}
     {% block content %}{% endblock %}
 
     <!-- footer (shared by every page) -->
+    {% block footer %}
     <footer class="footer">
         <div class="footer-brand">
             <div class="logo">
@@ -39,7 +42,6 @@
             <a href="{{ url_for('home') }}">Home</a>
             <a href="{{ url_for('browse') }}">Browse Items</a>
             <a href="{{ url_for('report') }}">Report Item</a>
-            <a href="#">How it works</a>
         </div>
 
         <div class="footer-support">
@@ -60,6 +62,7 @@
             </p>
         </div>
     </footer>
+    {% endblock %}
 
     <script src="{{ url_for('static', filename='js/app.js') }}"></script>
     {% block extra_js %}{% endblock %}
