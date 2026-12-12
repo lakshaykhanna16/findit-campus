@@ -1,23 +1,23 @@
 # FindIT — Campus Lost & Found
 
-FindIT is a campus lost-and-found web application designed to help students report lost or found items and browse reports submitted by other students.
+FindIT is a campus lost-and-found web app where students can report lost or found items and browse reports. Item data is stored in a Neon PostgreSQL database, and uploaded photos are hosted on Cloudinary.
 
 ## Features
 
-- Submit reports for lost and found items.
-- Store reports in an SQLite database using Flask-SQLAlchemy.
-- Browse submitted reports dynamically.
-- Display item name, category, status, location, date, and description.
-- Show success notifications after submitting a report.
+- Student registration and login.
+- Submit lost and found item reports (sign-in required).
+- Browse reports with item details and photos.
+- Upload item photos to Cloudinary.
+- Admin dashboard with report totals and tools to edit or delete items.
+
+The claims page is currently a placeholder and does not yet process claims.
 
 ## Tech Stack
 
-- **Backend:** Python, Flask
-- **Database:** SQLite
-- **ORM:** Flask-SQLAlchemy
-- **Frontend:** HTML, CSS, Jinja Templates
-- **JavaScript:** Planned for search and filtering
-- **Deployment:** Vercel
+- **Backend:** Python, Flask, Flask-Login
+- **Database:** Neon PostgreSQL with Flask-SQLAlchemy and Psycopg
+- **Image storage:** Cloudinary
+- **Frontend:** HTML, CSS, JavaScript, and Jinja templates
 
 ## Getting Started
 
@@ -28,11 +28,17 @@ git clone https://github.com/lakshaykhanna16/findit-campus.git
 cd findit-campus
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
+On Windows PowerShell, activate it with:
+
+```powershell
+.venv\Scripts\Activate.ps1
 ```
 
 ### 3. Install dependencies
@@ -41,15 +47,39 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Run the application
+### 4. Configure environment variables
+
+Create a `.env` file in the project root with these three variables:
+
+```dotenv
+SECRET_KEY=replace-with-a-random-secret
+DATABASE_URL="postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require"
+CLOUDINARY_URL="cloudinary://API_KEY:API_SECRET@CLOUD_NAME"
+```
+
+- `SECRET_KEY`: A private key used to protect Flask sessions. Generate one with `python -c "import secrets; print(secrets.token_hex(32))"`.
+- `DATABASE_URL`: The PostgreSQL connection URL from your Neon project. Use the pooled connection URL if your deployment benefits from connection pooling.
+- `CLOUDINARY_URL`: The Cloudinary URL from your Cloudinary dashboard, used for item photo uploads.
+
+Replace the example values with your own credentials. Keep `.env` private and never commit it; `.env` files are excluded by `.gitignore`.
+
+### 5. Run the application
 
 ```bash
 python app.py
 ```
 
-Open `http://127.0.0.1:5000` in your browser.
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000). The app creates its database tables in Neon when it starts.
 
-The application creates the SQLite database and required tables automatically when it starts.
+### Create an admin account
+
+With the virtual environment active and `.env` configured, run:
+
+```bash
+flask --app app create-admin
+```
+
+Follow the prompts to set the admin name, email, and password. Admins can manage item reports from the dashboard.
 
 ## Project Structure
 
@@ -59,40 +89,22 @@ findit-campus/
 ├── extensions.py
 ├── models.py
 ├── requirements.txt
-├── instance/
-│   └── items.db
 ├── templates/
 │   ├── base.html
-│   ├── index.html
 │   ├── browse.html
+│   ├── claims.html
+│   ├── dashboard.html
 │   ├── edit.html
+│   ├── index.html
+│   ├── login.html
+│   ├── manage.html
+│   ├── register.html
 │   └── report.html
 └── static/
     ├── css/
     ├── js/
     └── images/
 ```
-
-## Project Status
-
-The following functionality has been implemented:
-
-- Flask application setup and routing.
-- Jinja template inheritance.
-- SQLAlchemy database integration.
-- Item model and database operations.
-- Lost/found report submission.
-- Dynamic item browsing.
-
-### Upcoming Improvements
-
-- Search and filter functionality.
-- Individual item image uploads.
-- Improved backend validation.
-- Production-ready persistent database hosting.
-- Further testing and deployment improvements.
-
-**Note:** SQLite is currently used for local development. A persistent hosted database will be required for reliable production deployment on a serverless platform.
 
 ## Team
 
