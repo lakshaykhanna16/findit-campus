@@ -1,0 +1,374 @@
+
+{% extends "base.html" %}
+
+{% block title %}FindIt | Claims &amp; Requests{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/claims.css') }}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="admin-main">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>
+                <b>FindIt</b>
+                <small>Campus Lost &amp; Found</small>
+            </span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('home') }}" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Visit Home</span>
+            </a>
+
+            <a href="{{ url_for('browse') }}" class="nav-link">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Browse Items</span>
+            </a>
+
+            <a href="{{ url_for('report') }}" class="nav-link">
+                <i class="fa-solid fa-plus-circle"></i>
+                <span>Report an Item</span>
+            </a>
+
+            <a href="{{ url_for('admin_dashboard') }}" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('admin_manage') }}" class="nav-link">
+                <i class="fa-solid fa-cube"></i>
+                <span>Manage Items</span>
+            </a>
+
+            <a href="{{ url_for('admin_claims') }}" class="nav-link active">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>Claims &amp; Requests</span>
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for('logout') }}"
+                  class="logout-form">
+
+                <button type="submit"
+                        class="nav-link logout-link logout-button">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+
+                </button>
+            </form>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Helping campus belongings find their way home</p>
+            <i class="fa-regular fa-heart"></i>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Dashboard -->
+    <main class="admin-content">
+
+        <div class="page-heading">
+            <h1>Claims &amp; Requests</h1>
+            <p>Review ownership requests and manage item handovers.</p>
+        </div>
+
+
+        <!-- Summary -->
+        <section class="claims-summary">
+
+            <div class="claim-summary-card">
+                <p>Total Claims</p>
+                <h2>{{ claims|length }}</h2>
+            </div>
+
+            <div class="claim-summary-card">
+                <p>Pending Review</p>
+                <h2>{{ claims|selectattr('status', 'equalto', 'pending')|list|length }}</h2>
+            </div>
+
+            <div class="claim-summary-card">
+                <p>Approved</p>
+                <h2>{{ claims|selectattr('status', 'equalto', 'approved')|list|length }}</h2>
+            </div>
+
+            <div class="claim-summary-card">
+                <p>Completed</p>
+                <h2>{{ claims|selectattr('status', 'equalto', 'completed')|list|length }}</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Claims List -->
+        {% if claims %}
+
+            <section class="claim-list">
+
+                {% for claim in claims %}
+
+                    <article class="claim-card">
+
+                        <!-- Header -->
+                        <div class="claim-card-header">
+
+                            <div>
+                                <h2>{{ claim.item.item_name }}</h2>
+                                <p class="claim-id">
+                                    Claim #{{ claim.claim_id }}
+                                    &nbsp;|&nbsp;
+                                    Submitted:
+                                    {{ claim.created_at.strftime('%d %b %Y, %I:%M %p') if claim.created_at else 'N/A' }}
+                                </p>
+                            </div>
+
+                            <span class="claim-status status-{{ claim.status }}">
+                                {{ claim.status.replace('_', ' ') }}
+                            </span>
+
+                        </div>
+
+
+                        <!-- Claim Information -->
+                        <div class="claim-details-grid">
+
+                            <div class="claim-detail-section">
+
+                                <h3>
+                                    <i class="fa-solid fa-user"></i>
+                                    Claimant Details
+                                </h3>
+
+                                <p>
+                                    <strong>Name:</strong>
+                                    {{ claim.claimant.name }}
+                                </p>
+
+                                <p>
+                                    <strong>Email:</strong>
+                                    {{ claim.claimant.email }}
+                                </p>
+
+                                <p>
+                                    <strong>Phone:</strong>
+                                    {{ claim.contact_phone or 'Not provided' }}
+                                </p>
+
+                            </div>
+
+
+                            <div class="claim-detail-section">
+
+                                <h3>
+                                    <i class="fa-solid fa-box"></i>
+                                    Found Item Details
+                                </h3>
+
+                                <p>
+                                    <strong>Item:</strong>
+                                    {{ claim.item.item_name }}
+                                </p>
+
+                                <p>
+                                    <strong>Category:</strong>
+                                    {{ claim.item.category }}
+                                </p>
+
+                                <p>
+                                    <strong>Found Location:</strong>
+                                    {{ claim.item.location or 'Not specified' }}
+                                </p>
+
+                                <p>
+                                    <strong>Item Date:</strong>
+                                    {{ claim.item.date.strftime('%d %b %Y') if claim.item.date else 'N/A' }}
+                                </p>
+
+                            </div>
+
+
+                            <div class="claim-detail-section">
+
+                                <h3>
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    Ownership Verification
+                                </h3>
+
+                                <p>
+                                    <strong>Lost Date:</strong>
+                                    {{ claim.lost_date.strftime('%d %b %Y') if claim.lost_date else 'N/A' }}
+                                </p>
+
+                                <p>
+                                    <strong>Lost Location:</strong>
+                                    {{ claim.lost_location or 'Not provided' }}
+                                </p>
+
+                                <p>
+                                    <strong>Item Description:</strong><br>
+                                    {{ claim.item_description }}
+                                </p>
+
+                                <p>
+                                    <strong>Unique Identifiers:</strong><br>
+                                    {{ claim.unique_identifiers }}
+                                </p>
+
+                                {% if claim.additional_info %}
+                                    <p>
+                                        <strong>Additional Information:</strong><br>
+                                        {{ claim.additional_info }}
+                                    </p>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Evidence -->
+                        {% if claim.evidence_image %}
+
+                            <div class="claim-evidence">
+                                <h3>Supporting Evidence</h3>
+
+                                <a href="{{ claim.evidence_image }}" target="_blank">
+                                    <img
+                                        src="{{ claim.evidence_image }}"
+                                        alt="Claim supporting evidence"
+                                    >
+                                </a>
+                            </div>
+
+                        {% endif %}
+
+
+                        <!-- Existing Admin Notes -->
+                        {% if claim.admin_notes %}
+
+                            <div class="admin-notes">
+                                <strong>Previous Admin Notes:</strong>
+                                <p>{{ claim.admin_notes }}</p>
+                            </div>
+
+                        {% endif %}
+
+
+                        <!-- Review Actions -->
+                        {% if claim.status in ['pending', 'more_info'] %}
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('claims.review_claim', claim_id=claim.claim_id) }}"
+                                class="claim-review"
+                            >
+
+                                <label for="notes-{{ claim.claim_id }}">
+                                    Admin Notes
+                                </label>
+
+                                <textarea
+                                    id="notes-{{ claim.claim_id }}"
+                                    name="admin_notes"
+                                    placeholder="Add verification notes or explain your decision..."
+                                ></textarea>
+
+                                <div class="claim-review-actions">
+
+                                    <button
+                                        type="submit"
+                                        name="action"
+                                        value="approve"
+                                        class="claim-action-btn approve-btn"
+                                    >
+                                        <i class="fa-solid fa-check"></i>
+                                        Approve Claim
+                                    </button>
+
+                                    <button
+                                        type="submit"
+                                        name="action"
+                                        value="more_info"
+                                        class="claim-action-btn more-info-btn"
+                                    >
+                                        <i class="fa-solid fa-circle-info"></i>
+                                        Request More Info
+                                    </button>
+
+                                    <button
+                                        type="submit"
+                                        name="action"
+                                        value="reject"
+                                        class="claim-action-btn reject-btn"
+                                        onclick="return confirm('Are you sure you want to reject this claim?');"
+                                    >
+                                        <i class="fa-solid fa-xmark"></i>
+                                        Reject Claim
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        {% elif claim.status == 'approved' %}
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('claims.complete_claim', claim_id=claim.claim_id) }}"
+                                onsubmit="return confirm('Confirm that the item has been handed over to the claimant?');"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="claim-action-btn complete-btn"
+                                >
+                                    <i class="fa-solid fa-check-double"></i>
+                                    Mark Handover as Complete
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </article>
+
+                {% endfor %}
+
+            </section>
+
+        {% else %}
+
+            <section class="empty-claims">
+
+                <i class="fa-solid fa-clipboard-check"></i>
+
+                <h2>No Claims Yet</h2>
+
+                <p>
+                    Student claim requests will appear here once someone
+                    submits a claim for a found item.
+                </p>
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+{% endblock %}

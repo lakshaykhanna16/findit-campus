@@ -92,15 +92,21 @@ findit-campus/
 ├── templates/
 │   ├── base.html
 │   ├── browse.html
-│   ├── claims.html
-│   ├── dashboard.html
-│   ├── edit.html
+│   ├── claim.html
 │   ├── index.html
 │   ├── login.html
-│   ├── manage.html
 │   ├── register.html
-│   └── report.html
+│   ├── report.html
+│   └── admin/
+│       ├── claims.html
+│       ├── dashboard.html
+│       ├── edit.html
+│       └── manage.html
 └── static/
+    ├── admin/
+    │   ├── admin.css
+    │   ├── claims.css
+    │   └── edit.css
     ├── css/
     ├── js/
     └── images/

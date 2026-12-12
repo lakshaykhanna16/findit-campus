@@ -1,4 +1,3 @@
-
 import os
 
 import click
@@ -22,6 +21,12 @@ from models import Item, User
 
 load_dotenv()
 
+cloudinary.config(
+    cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME"),
+    api_key=os.getenv("CLOUDINARY_API_KEY"),
+    api_secret=os.getenv("CLOUDINARY_API_SECRET"),
+    secure=True
+)
 app = Flask(__name__)
 
 # Flask-Login configuration
@@ -211,7 +216,7 @@ def admin_dashboard():
     )
 
     return render_template(
-        "dashboard.html",
+        "admin/dashboard.html",
         total_items=total_items,
         lost_items=lost_items,
         found_items=found_items,
@@ -223,13 +228,13 @@ def admin_dashboard():
 @admin_required
 def admin_manage():
     all_items = Item.query.order_by(Item.item_id.desc()).all()
-    return render_template("manage.html", all_items=all_items)
+    return render_template("admin/manage.html", all_items=all_items)
 
 
 @app.route("/admin/claims")
 @admin_required
 def admin_claims():
-    return render_template("claims.html")
+    return render_template("admin/claims.html", claims=[])
 # -------------------------
 # HOME PAGE
 # -------------------------
@@ -249,6 +254,22 @@ def browse():
     items = Item.query.all()
 
     return render_template("browse.html", items=items)
+
+
+@app.route("/claim/<int:item_id>")
+@login_required
+def claim_item(item_id):
+
+    if current_user.role == "admin":
+        abort(403)
+
+    item = Item.query.get_or_404(item_id)
+
+    if not item.status or item.status.strip().casefold() != "found":
+        flash("Only found items can be claimed.", "error")
+        return redirect(url_for("browse"))
+
+    return render_template("claim.html", item=item)
 
 
 # -------------------------
@@ -346,7 +367,7 @@ def edit_item(item_id):
 
         return redirect(url_for("admin_manage"))
 
-    return render_template("edit.html", item=item)
+    return render_template("admin/edit.html", item=item)
 
 
 # -------------------------

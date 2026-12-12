@@ -183,6 +183,7 @@
 }
 
 .edit-btn,
+.claim-btn,
 .delete-btn {
     display: inline-block;
     padding: 9px 18px;
@@ -201,7 +202,12 @@
     background-color: #2878d0;
 }
 
-.edit-btn:hover {
+.claim-btn {
+    background-color: #2878d0;
+}
+
+.edit-btn:hover,
+.claim-btn:hover {
     background-color: #185da8;
 }
 

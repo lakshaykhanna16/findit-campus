@@ -1,0 +1,300 @@
+
+/* Claim Page */
+
+.claim-hero {
+    position: relative;
+    min-height: 300px;
+    padding: 30px 5%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.claim-hero-text {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+#breadcrumb {
+    color: #526b89;
+    font-size: 14px;
+}
+
+#breadcrumb a {
+    color: #0875ee;
+    text-decoration: none;
+}
+
+.claim-hero h1 {
+    font-size: 46px;
+    margin: 15px 0;
+    color: #12366d;
+}
+
+.claim-hero h1 span {
+    color: #0875ee;
+}
+
+.claim-hero-text > p:last-child {
+    font-size: 17px;
+    color: #526b89;
+    line-height: 1.6;
+}
+
+/* Main Layout */
+
+.claim-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    align-items: start;
+    padding: 35px 5%;
+    background-color: #f4f8fd;
+}
+
+/* Claim Form */
+
+.claim-form,
+.claim-card {
+    padding: 25px;
+    background: white;
+    border: 1px solid #dcebf5;
+    border-radius: 12px;
+}
+
+.claim-form h2 {
+    margin-top: 0;
+    color: #12366d;
+}
+
+.form-intro {
+    color: #526b89;
+    margin-bottom: 20px;
+}
+
+/* Selected Item */
+
+.selected-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px;
+    margin-top: 20px;
+    background: #f4f8fd;
+    border: 1px solid #dcebf5;
+    border-radius: 10px;
+}
+
+.selected-item img,
+.no-image {
+    width: 105px;
+    height: 105px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.no-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e8f1ff;
+    color: #0875ee;
+    font-size: 32px;
+}
+
+.selected-item h3 {
+    margin: 0 0 8px;
+    color: #12366d;
+}
+
+.selected-item p {
+    margin: 5px 0;
+    color: #526b89;
+    font-size: 14px;
+}
+
+.form-divider {
+    height: 1px;
+    background: #dcebf5;
+    margin: 25px 0;
+}
+
+/* Form Fields */
+
+.claim-form label {
+    display: block;
+    margin-top: 17px;
+    margin-bottom: 7px;
+    font-weight: 600;
+    color: #12366d;
+}
+
+.claim-form input,
+.claim-form textarea {
+    width: 100%;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    border: 1px solid #c9dde5;
+    border-radius: 6px;
+    outline-color: #0875ee;
+    box-sizing: border-box;
+}
+
+.claim-form textarea {
+    resize: vertical;
+}
+
+.claim-form input:focus,
+.claim-form textarea:focus {
+    border-color: #0875ee;
+}
+
+.upload-hint {
+    color: #526b89;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* Notice */
+
+.claim-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    margin-top: 25px;
+    background: #e8f1ff;
+    border-radius: 8px;
+    color: #185da8;
+}
+
+.claim-notice i {
+    margin-top: 3px;
+}
+
+.claim-notice p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Buttons */
+
+.submit-claim {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background-color: #0875ee;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.submit-claim:hover {
+    background-color: #0554ad;
+}
+
+.submit-claim i {
+    margin-left: 7px;
+}
+
+.cancel-claim {
+    display: block;
+    margin-top: 15px;
+    text-align: center;
+    color: #526b89;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.cancel-claim:hover {
+    color: #0875ee;
+}
+
+/* Sidebar */
+
+.claim-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.claim-card h3 {
+    margin-top: 0;
+    color: #12366d;
+}
+
+.claim-card h3 i {
+    color: #0875ee;
+    margin-right: 7px;
+}
+
+.claim-card p,
+.claim-card li {
+    color: #526b89;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.claim-card ul {
+    padding-left: 20px;
+}
+
+.claim-card li {
+    margin-bottom: 10px;
+}
+
+.claim-banner {
+    text-align: center;
+    background: #e8f1ff;
+}
+
+.claim-banner > i {
+    font-size: 28px;
+    color: #0875ee;
+    margin-bottom: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+    .claim-content {
+        grid-template-columns: 1fr;
+    }
+
+    .claim-hero h1 {
+        font-size: 32px;
+    }
+
+    .claim-hero-text {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .claim-content {
+        padding: 20px 15px;
+    }
+
+    .claim-form,
+    .claim-card {
+        padding: 18px;
+    }
+
+    .selected-item {
+        align-items: flex-start;
+    }
+
+    .selected-item img,
+    .no-image {
+        width: 80px;
+        height: 80px;
+    }
+}

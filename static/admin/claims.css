@@ -1,0 +1,250 @@
+.claims-summary {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.claim-summary-card {
+    flex: 1;
+    min-width: 150px;
+    background: white;
+    padding: 18px 22px;
+    border-radius: 12px;
+    border: 1px solid #e5edf5;
+}
+
+.claim-summary-card p {
+    color: #52677f;
+    font-size: 14px;
+}
+
+.claim-summary-card h2 {
+    margin-top: 8px;
+    font-size: 27px;
+    color: #102b46;
+}
+
+.claim-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.claim-card {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    border: 1px solid #e5edf5;
+    box-shadow: 0 3px 10px rgba(16, 43, 70, 0.04);
+}
+
+.claim-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #e5edf5;
+}
+
+.claim-card-header h2 {
+    color: #102b46;
+    font-size: 20px;
+}
+
+.claim-id {
+    color: #718096;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.claim-status {
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-more_info {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-completed {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.claim-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 22px;
+}
+
+.claim-detail-section h3 {
+    color: #1767b1;
+    font-size: 15px;
+    margin-bottom: 13px;
+}
+
+.claim-detail-section p {
+    color: #52677f;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 9px;
+    overflow-wrap: anywhere;
+}
+
+.claim-detail-section p strong {
+    color: #102b46;
+}
+
+.claim-evidence {
+    margin-top: 18px;
+}
+
+.claim-evidence img {
+    display: block;
+    width: 180px;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid #dce5ef;
+    margin-top: 10px;
+}
+
+.claim-review {
+    margin-top: 22px;
+    padding: 18px;
+    background: #f4f8fc;
+    border-radius: 10px;
+}
+
+.claim-review label {
+    display: block;
+    color: #102b46;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.claim-review textarea {
+    width: 100%;
+    min-height: 75px;
+    resize: vertical;
+    padding: 11px;
+    border: 1px solid #d5e1ed;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.claim-review-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.claim-action-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.approve-btn {
+    background: #16804a;
+}
+
+.reject-btn {
+    background: #c0392b;
+}
+
+.more-info-btn {
+    background: #2878d0;
+}
+
+.complete-btn {
+    background: #16804a;
+    margin-top: 16px;
+}
+
+.claim-action-btn:hover {
+    opacity: 0.88;
+}
+
+.admin-notes {
+    margin-top: 17px;
+    padding: 13px;
+    background: #fff8e7;
+    border-radius: 8px;
+    color: #72551b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.empty-claims {
+    text-align: center;
+    padding: 55px 20px;
+    background: white;
+    border-radius: 14px;
+    margin-top: 25px;
+    border: 1px solid #e5edf5;
+}
+
+.empty-claims i {
+    font-size: 42px;
+    color: #8ba8c5;
+    margin-bottom: 16px;
+}
+
+.empty-claims h2 {
+    color: #102b46;
+    margin-bottom: 10px;
+}
+
+.empty-claims p {
+    color: #718096;
+}
+
+@media (max-width: 700px) {
+    .claim-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .claim-card {
+        padding: 17px;
+    }
+
+    .claim-review-actions {
+        flex-direction: column;
+    }
+
+    .claim-action-btn {
+        width: 100%;
+    }
+}
