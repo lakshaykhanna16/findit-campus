@@ -88,9 +88,13 @@
     cursor: pointer;
 }
 
-#status button:first-of-type {
+#status button.active {
     background-color: #0875ee;
     color: white;
+    border-color: #0875ee;
+}
+
+#status button:hover {
     border-color: #0875ee;
 }
 
