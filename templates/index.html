@@ -63,16 +63,18 @@
           </p>
 
           <!-- search bar -->
-          <div class="search-bar">
+          <form class="search-bar" method="get" action="{{ url_for('items.browse') }}">
             <i class="fa-solid fa-magnifying-glass"></i>
 
             <input
-            type="text"
+              type="search"
+              name="q"
               placeholder="Search by item name, category or location..."
+              aria-label="Search items"
             />
 
-            <button type="button">Search</button>
-          </div>
+            <button type="submit">Search</button>
+          </form>
 
           <!-- popular searches -->
           <div class="ps">
@@ -81,10 +83,10 @@
               Popular searches:
             </span>
 
-            <a href="">Bagpack</a>
-            <a href="">Phone</a>
-            <a href="">Keys</a>
-            <a href="">Wallet</a>
+            <a href="{{ url_for('items.browse', q='Backpack') }}">Backpack</a>
+            <a href="{{ url_for('items.browse', q='Phone') }}">Phone</a>
+            <a href="{{ url_for('items.browse', q='Keys') }}">Keys</a>
+            <a href="{{ url_for('items.browse', q='Wallet') }}">Wallet</a>
           </div>
         </div>
       </section>

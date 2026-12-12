@@ -11,6 +11,7 @@ from flask import (
     url_for,
 )
 from flask_login import current_user, login_required
+from sqlalchemy import func, or_
 
 from extensions import db
 from models import Claim, Item
@@ -26,16 +27,57 @@ def home():
 
 @items_bp.route("/browse")
 def browse():
-    items = (
+    search_query = request.args.get("q", "").strip()
+    selected_status = request.args.get("status", "all").strip().casefold()
+    selected_category = request.args.get("category", "all").strip().casefold()
+    selected_sort = request.args.get("sort", "new").strip().casefold()
+    if selected_status not in {"all", "lost", "found"}:
+        selected_status = "all"
+    if selected_category not in {"all", "wallets", "pens", "books", "other"}:
+        selected_category = "all"
+
+    items_query = (
         Item.query
         .filter_by(
             report_status="approved",
             resolution_status="active"
         )
-        .order_by(Item.item_id.desc())
-        .all()
     )
 
+    if selected_status in {"lost", "found"}:
+        items_query = items_query.filter(
+            func.lower(func.trim(Item.status)) == selected_status
+        )
+
+    if selected_category in {"wallets", "pens", "books", "other"}:
+        items_query = items_query.filter(
+            func.lower(func.trim(Item.category)) == selected_category
+        )
+
+    if search_query:
+        search_pattern = f"%{search_query}%"
+        items_query = items_query.filter(or_(
+            Item.item_name.ilike(search_pattern),
+            Item.category.ilike(search_pattern),
+            Item.location.ilike(search_pattern),
+            Item.description.ilike(search_pattern)
+        ))
+
+    if selected_sort == "old":
+        items_query = items_query.order_by(Item.date.asc(), Item.item_id.asc())
+    elif selected_sort == "alphabetical":
+        items_query = items_query.order_by(
+            Item.item_name.asc(),
+            Item.item_id.asc()
+        )
+    else:
+        selected_sort = "new"
+        items_query = items_query.order_by(
+            Item.date.desc(),
+            Item.item_id.desc()
+        )
+
+    items = items_query.all()
     active_claims_by_item = {}
     if current_user.is_authenticated and current_user.role != "admin":
         active_claims = Claim.query.filter(
@@ -50,7 +92,11 @@ def browse():
     return render_template(
         "browse.html",
         items=items,
-        active_claims_by_item=active_claims_by_item
+        active_claims_by_item=active_claims_by_item,
+        search_query=search_query,
+        selected_status=selected_status,
+        selected_category=selected_category,
+        selected_sort=selected_sort
     )
 
 

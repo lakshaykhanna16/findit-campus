@@ -85,3 +85,19 @@ document.querySelectorAll('[data-profile-menu]').forEach((profileMenu) => {
         }
     });
 });
+
+const browseFilterForm = document.querySelector('[data-browse-filter-form]');
+if (browseFilterForm) {
+    const statusInput = browseFilterForm.querySelector('input[name="status"]');
+
+    browseFilterForm.querySelectorAll('.status-filter').forEach((button) => {
+        button.addEventListener('click', () => {
+            statusInput.value = button.dataset.status;
+            browseFilterForm.requestSubmit();
+        });
+    });
+
+    browseFilterForm.querySelectorAll('select').forEach((select) => {
+        select.addEventListener('change', () => browseFilterForm.requestSubmit());
+    });
+}

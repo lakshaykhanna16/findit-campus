@@ -57,13 +57,14 @@
 
         <!-- search -->
         <section id="search">
-            <form id="search-form" method="get">
+            <form id="search-form" method="get" action="{{ url_for('items.browse') }}" data-browse-filter-form>
 
                 <div class="search-row">
                     <input
                         class="search-input"
                         type="search"
                         name="q"
+                        value="{{ search_query }}"
                         placeholder="Search by item name, keyword or description..."
                         aria-label="Search items"
                     >
@@ -75,27 +76,29 @@
 
                     <div id="status">
                         <h5>Status:</h5>
-                        <button type="button">All items</button>
-                        <button type="button">Lost</button>
-                        <button type="button">Found</button>
+                        <input type="hidden" name="status" value="{{ selected_status }}">
+                        <button type="button" class="status-filter{% if selected_status == 'all' %} active{% endif %}" data-status="all" aria-pressed="{{ 'true' if selected_status == 'all' else 'false' }}">All items</button>
+                        <button type="button" class="status-filter{% if selected_status == 'lost' %} active{% endif %}" data-status="lost" aria-pressed="{{ 'true' if selected_status == 'lost' else 'false' }}">Lost</button>
+                        <button type="button" class="status-filter{% if selected_status == 'found' %} active{% endif %}" data-status="found" aria-pressed="{{ 'true' if selected_status == 'found' else 'false' }}">Found</button>
                     </div>
 
                     <div class="filter-group">
                         <label for="category">Category:</label>
                         <select name="category" id="category">
-                            <option value="all" selected>All Categories</option>
-                            <option value="wallets">Wallets</option>
-                            <option value="pens">Pens</option>
-                            <option value="books">Books</option>
+                            <option value="all"{% if selected_category == 'all' %} selected{% endif %}>All Categories</option>
+                            <option value="wallets"{% if selected_category == 'wallets' %} selected{% endif %}>Wallets</option>
+                            <option value="pens"{% if selected_category == 'pens' %} selected{% endif %}>Pens</option>
+                            <option value="books"{% if selected_category == 'books' %} selected{% endif %}>Books</option>
+                            <option value="other"{% if selected_category == 'other' %} selected{% endif %}>Other</option>
                         </select>
                     </div>
 
                     <div class="filter-group">
                         <label for="sort-select">Sort By:</label>
                         <select name="sort" id="sort-select">
-                            <option value="new">Newest First</option>
-                            <option value="old">Oldest</option>
-                            <option value="alphabetical">Alphabetically</option>
+                            <option value="new"{% if selected_sort == 'new' %} selected{% endif %}>Newest First</option>
+                            <option value="old"{% if selected_sort == 'old' %} selected{% endif %}>Oldest</option>
+                            <option value="alphabetical"{% if selected_sort == 'alphabetical' %} selected{% endif %}>Alphabetically</option>
                         </select>
                     </div>
 
