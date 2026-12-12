@@ -1,0 +1,149 @@
+.my-claims-page {
+    min-height: 65vh;
+    padding: 48px max(5%, calc((100% - 1050px) / 2));
+    background: #f4f8fd;
+}
+
+.my-claims-heading {
+    margin-bottom: 28px;
+}
+
+.my-claims-heading h1 {
+    margin: 0;
+    color: #12366d;
+    font-size: 34px;
+}
+
+.my-claims-heading p {
+    margin-top: 9px;
+    color: #526b89;
+}
+
+.my-claims-list {
+    display: grid;
+    gap: 18px;
+}
+
+.my-claim-card,
+.my-claims-empty {
+    padding: 24px;
+    background: white;
+    border: 1px solid #dcebf5;
+    border-radius: 12px;
+}
+
+.my-claim-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.my-claim-heading h2 {
+    margin: 0;
+    color: #12366d;
+    font-size: 21px;
+}
+
+.my-claim-heading p {
+    margin: 8px 0 0;
+    color: #718096;
+    font-size: 14px;
+}
+
+.my-claim-status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-pending {
+    color: #856404;
+    background: #fff3cd;
+}
+
+.status-more_info {
+    color: #1e40af;
+    background: #dbeafe;
+}
+
+.status-approved {
+    color: #155724;
+    background: #d4edda;
+}
+
+.status-rejected {
+    color: #721c24;
+    background: #f8d7da;
+}
+
+.status-completed {
+    color: #065f46;
+    background: #d1fae5;
+}
+
+.my-claim-message {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f4f8fd;
+    border-radius: 8px;
+}
+
+.my-claim-message h3 {
+    margin: 0 0 7px;
+    color: #12366d;
+    font-size: 15px;
+}
+
+.my-claim-message p {
+    margin: 0;
+    color: #526b89;
+    line-height: 1.55;
+}
+
+.update-claim-button,
+.my-claims-empty a {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 15px;
+    color: white;
+    background: #0875ee;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.update-claim-button:hover,
+.my-claims-empty a:hover {
+    background: #0554ad;
+}
+
+.my-claims-empty {
+    text-align: center;
+    padding: 50px 24px;
+}
+
+.my-claims-empty h2 {
+    margin-top: 0;
+    color: #12366d;
+}
+
+.my-claims-empty p {
+    color: #526b89;
+}
+
+@media (max-width: 600px) {
+    .my-claim-card {
+        padding: 18px;
+    }
+
+    .my-claim-heading {
+        flex-direction: column;
+    }
+
+    .my-claim-status {
+        white-space: normal;
+    }
+}

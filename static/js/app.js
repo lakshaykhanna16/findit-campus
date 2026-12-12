@@ -4,49 +4,84 @@ const imagePreview = document.querySelector('#image-preview');
 const imageMessage = document.querySelector('#image-message');
 const removeButton = document.querySelector('#remove-image');
 
-// When the user chooses an image
-imageInput.addEventListener('change', function() {
+if (imageInput && imagePreview && imageMessage && removeButton) {
+    // When the user chooses an image
+    imageInput.addEventListener('change', function() {
 
-    const file = imageInput.files[0];
+        const file = imageInput.files[0];
 
-    if (file) {
+        if (file) {
 
-        // Create a temporary URL for the image
-        const imageURL = URL.createObjectURL(file);
+            // Create a temporary URL for the image
+            const imageURL = URL.createObjectURL(file);
 
-        // Show the image preview
-        imagePreview.src = imageURL;
-        imagePreview.style.display = 'block';
+            // Show the image preview
+            imagePreview.src = imageURL;
+            imagePreview.style.display = 'block';
 
-        // Update the message
-        imageMessage.textContent = 'Image added ✓';
+            // Update the message
+            imageMessage.textContent = 'Image added ✓';
 
-        // Hide the file input so the user can't choose another image.
-        imageInput.style.display = 'none';
+            // Hide the file input so the user can't choose another image.
+            imageInput.style.display = 'none';
 
-        // Show the remove button
-        removeButton.style.display = 'block';
+            // Show the remove button
+            removeButton.style.display = 'block';
+        }
+
+    });
+
+    // When the user clicks Remove image
+    removeButton.addEventListener('click', function() {
+
+        // Clear the selected file
+        imageInput.value = '';
+
+        // Hide the preview
+        imagePreview.src = '';
+        imagePreview.style.display = 'none';
+
+        // Reset the message
+        imageMessage.textContent = 'No image selected';
+
+        // Show the file input again so the user can choose a new image
+        imageInput.style.display = 'block';
+
+        // Hide the remove button
+        removeButton.style.display = 'none';
+
+    });
+}
+
+document.querySelectorAll('[data-profile-menu]').forEach((profileMenu) => {
+    const toggle = profileMenu.querySelector('.profile-menu-trigger');
+    const dropdown = profileMenu.querySelector('.profile-dropdown');
+
+    if (!toggle || !dropdown) {
+        return;
     }
 
-});
+    const closeMenu = () => {
+        dropdown.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+    };
 
-// When the user clicks Remove image
-removeButton.addEventListener('click', function() {
+    toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        dropdown.hidden = isOpen;
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+    });
 
-    // Clear the selected file
-    imageInput.value = '';
+    document.addEventListener('click', (event) => {
+        if (!profileMenu.contains(event.target)) {
+            closeMenu();
+        }
+    });
 
-    // Hide the preview
-    imagePreview.src = '';
-    imagePreview.style.display = 'none';
-
-    // Reset the message
-    imageMessage.textContent = 'No image selected';
-
-    // Show the file input again so the user can choose a new image
-    imageInput.style.display = 'block';
-
-    // Hide the remove button
-    removeButton.style.display = 'none';
-
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeMenu();
+            toggle.focus();
+        }
+    });
 });

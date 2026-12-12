@@ -1,0 +1,131 @@
+.profile-menu {
+    position: relative;
+    z-index: 1100;
+}
+
+.profile-menu-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 280px;
+    padding: 7px 10px;
+    color: #12366d;
+    background: white;
+    border: 1px solid #dcebf5;
+    border-radius: 10px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.profile-avatar {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    place-items: center;
+    color: white;
+    background: #0875ee;
+    border-radius: 50%;
+}
+
+.profile-avatar .fa-solid {
+    color: white;
+    font-size: 17px;
+}
+
+.profile-trigger-details,
+.profile-dropdown-identity {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+}
+
+.profile-trigger-details strong,
+.profile-dropdown-identity strong {
+    overflow: hidden;
+    color: #12366d;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-trigger-details > span,
+.profile-dropdown-identity > span {
+    overflow: hidden;
+    color: #718096;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-menu-chevron {
+    margin-left: auto;
+    color: #526b89;
+    font-size: 12px;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: calc(100% + 9px);
+    right: 0;
+    width: min(290px, calc(100vw - 24px));
+    padding: 8px;
+    background: white;
+    border: 1px solid #dcebf5;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(18, 54, 109, 0.16);
+}
+
+.profile-dropdown[hidden] {
+    display: none;
+}
+
+.profile-dropdown-identity {
+    padding: 12px;
+    border-bottom: 1px solid #e8f0f7;
+}
+
+.profile-dropdown-link,
+.profile-logout {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    color: #334761;
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.profile-dropdown-link:hover,
+.profile-logout:hover {
+    background: #f1f6fc;
+    color: #0875ee;
+}
+
+.profile-claim-count {
+    min-width: 22px;
+    padding: 3px 7px;
+    color: white;
+    background: #0875ee;
+    border-radius: 12px;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .profile-menu-trigger {
+        max-width: 210px;
+    }
+
+    .profile-trigger-details > span {
+        display: none;
+    }
+}

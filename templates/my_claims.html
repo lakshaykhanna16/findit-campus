@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}FindIt | My Claims{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/my_claims.css') }}">
+{% endblock %}
+
+{% block content %}
+<nav class="navbar">
+    <div class="logo">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>
+            <b>FindIt</b>
+            <small>Campus Lost &amp; Found</small>
+        </span>
+    </div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('items.home') }}">Home</a>
+        <a href="{{ url_for('items.browse') }}">Browse Items</a>
+        <a href="{{ url_for('items.report') }}">Report Item</a>
+    </div>
+
+    {% include "partials/profile_menu.html" %}
+</nav>
+
+<main class="my-claims-page">
+    <header class="my-claims-heading">
+        <h1>My Claims</h1>
+        <p>Track and manage your submitted claims.</p>
+    </header>
+
+    {% if claims %}
+        <section class="my-claims-list" aria-label="Your submitted claims">
+            {% for claim in claims %}
+                <article class="my-claim-card">
+                    <div class="my-claim-heading">
+                        <div>
+                            <h2>{{ claim.item.item_name }}</h2>
+                            <p>
+                                Submitted:
+                                {{ claim.created_at.strftime('%d %b %Y') if claim.created_at else 'Date unavailable' }}
+                            </p>
+                        </div>
+
+                        <span class="my-claim-status status-{{ claim.status }}">
+                            {% if claim.status == "more_info" %}
+                                More Info Required
+                            {% else %}
+                                {{ claim.status|title }}
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="my-claim-message">
+                        <h3>
+                            {% if claim.admin_notes %}
+                                Admin message
+                            {% else %}
+                                Claim update
+                            {% endif %}
+                        </h3>
+
+                        {% if claim.admin_notes %}
+                            <p>{{ claim.admin_notes }}</p>
+                        {% elif claim.status == "pending" %}
+                            <p>Your claim is awaiting administrator review.</p>
+                        {% elif claim.status == "approved" %}
+                            <p>Your claim has been approved. Please coordinate with the administrator for handover.</p>
+                        {% elif claim.status == "rejected" %}
+                            <p>The provided details did not sufficiently establish ownership.</p>
+                        {% elif claim.status == "completed" %}
+                            <p>The handover has been completed.</p>
+                        {% else %}
+                            <p>Please update your claim with more information.</p>
+                        {% endif %}
+                    </div>
+
+                    {% if claim.status == "more_info" %}
+                        <a
+                            class="update-claim-button"
+                            href="{{ url_for('claims.update_claim', claim_id=claim.claim_id) }}"
+                        >
+                            Update Claim
+                        </a>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <section class="my-claims-empty">
+            <h2>No claims yet</h2>
+            <p>Claims you submit for found items will appear here.</p>
+            <a href="{{ url_for('items.browse') }}">Browse found items</a>
+        </section>
+    {% endif %}
+</main>
+{% endblock %}

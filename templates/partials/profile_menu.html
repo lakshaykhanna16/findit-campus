@@ -1,0 +1,29 @@
+<div class="profile-menu" data-profile-menu>
+    <button
+        class="profile-menu-trigger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="profile-dropdown"
+    >
+        <span class="profile-avatar"><i class="fa-solid fa-user"></i></span>
+        <span class="profile-trigger-details">
+            <strong>{{ current_user.name }}</strong>
+            <span>{{ current_user.email }}</span>
+        </span>
+        <i class="fa-solid fa-chevron-down profile-menu-chevron"></i>
+    </button>
+
+    <div class="profile-dropdown" id="profile-dropdown" hidden>
+        <div class="profile-dropdown-identity">
+            <strong>{{ current_user.name }}</strong>
+            <span>{{ current_user.email }}</span>
+        </div>
+        <a class="profile-dropdown-link" href="{{ url_for('claims.my_claims') }}">
+            <span>My Claims</span>
+            <span class="profile-claim-count">{{ current_user.submitted_claims|length }}</span>
+        </a>
+        <form method="POST" action="{{ url_for('auth.logout') }}">
+            <button class="profile-logout" type="submit">Logout</button>
+        </form>
+    </div>
+</div>

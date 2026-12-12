@@ -206,6 +206,30 @@
     background-color: #2878d0;
 }
 
+.claim-status-link {
+    display: inline-block;
+    padding: 9px 13px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.claim-status-link.status-pending {
+    color: #856404;
+    background: #fff3cd;
+}
+
+.claim-status-link.status-more_info {
+    color: #1e40af;
+    background: #dbeafe;
+}
+
+.claim-status-link.status-approved {
+    color: #155724;
+    background: #d4edda;
+}
+
 .edit-btn:hover,
 .claim-btn:hover {
     background-color: #185da8;

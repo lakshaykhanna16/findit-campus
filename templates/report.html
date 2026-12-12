@@ -27,7 +27,9 @@
         {% endif %}
       </div>
 
-      {% if current_user.is_authenticated %}
+      {% if current_user.is_authenticated and current_user.role != "admin" %}
+      {% include "partials/profile_menu.html" %}
+      {% elif current_user.is_authenticated %}
       <form method="POST" action="{{ url_for('auth.logout') }}" class="get-started-form">
         <button type="submit" class="get-started">↪ Logout</button>
       </form>
