@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}FindIt | Manage Items{% endblock %}
@@ -24,10 +25,21 @@
 
       <main class="admin-content">
         <div class="page-heading"><h1>Manage Items</h1><p>View and manage all reported lost and found items.</p></div>
+
         <div class="item">
           <input type="text" id="searchItem" placeholder="Search item by name..." />
-          <select id="typeFilter"><option value="all">All Types</option><option value="Lost">Lost Items</option><option value="Found">Found Items</option></select>
-          <select id="categoryFilter"><option value="all">All Categories</option><option value="Electronics">Electronics</option><option value="Bags">Bags</option><option value="Accessories">Accessories</option><option value="Others">Others</option></select>
+          <select id="typeFilter">
+            <option value="all">All Types</option>
+            <option value="Lost">Lost Items</option>
+            <option value="Found">Found Items</option>
+          </select>
+          <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Bags">Bags</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Others">Others</option>
+          </select>
         </div>
 
         <section class="items-table">
@@ -46,13 +58,29 @@
 
             <tbody>
               {% for item in all_items %}
-              <tr data-item-row="true">
+              <tr
+                data-item-row="true"
+                data-name="{{ item.item_name }}"
+                data-category="{{ item.category }}"
+                data-status="{{ item.status }}"
+                data-date="{{ item.date.strftime('%b %d, %Y') if item.date else 'N/A' }}"
+                data-location="{{ item.location or 'Not provided' }}"
+                data-description="{{ item.description or 'No description provided.' }}"
+                data-id="{{ item.item_id }}"
+                data-image="{{ item.image_filename or '' }}"
+                data-reporter="{{ item.reporter.name if item.reporter else 'Not available' }}"
+                data-resolution="{{ item.resolution_status or 'active' }}"
+              >
                 <td>{{ item.item_name }}</td>
                 <td>{{ item.category }}</td>
                 <td>{{ item.status }}</td>
                 <td>{{ item.date.strftime('%b %d, %Y') if item.date else 'N/A' }}</td>
 
                 <td class="item-actions">
+                  <button type="button" class="view-item-btn" onclick="openPopup(this)">
+                    View
+                  </button>
+
                   <a href="{{ url_for('edit_item', item_id=item.item_id) }}">
                     Edit
                   </a>
@@ -76,8 +104,52 @@
             </tbody>
           </table>
         </section>
-
       </main>
+    </div>
+
+    <!-- view item popup - Original popup markup from feature/admin-panel -->
+    <div class="item-popup" id="itemPopup">
+      <div class="popup-content">
+        <div class="popup-heading">
+          <h2>Item Details</h2>
+          <button class="close-popup" type="button" onclick="closePopup()">
+            &times;
+          </button>
+        </div>
+
+        <div class="popup-item">
+          <img id="popupImage" src="" alt="Item Image" />
+
+          <div>
+            <h3 id="popupName"></h3>
+            <p id="popupType"></p>
+            <span id="popupId"></span>
+          </div>
+        </div>
+
+        <div class="popup-info">
+          <h3>Item Information</h3>
+          <p><strong>Category:</strong> <span id="popupCategory"></span></p>
+          <p><strong>Status:</strong> <span id="popupStatus"></span></p>
+          <p><strong>Date:</strong> <span id="popupDate"></span></p>
+          <p><strong>Location:</strong> <span id="popupLocation"></span></p>
+        </div>
+
+        <div class="popup-description">
+          <h3>Description</h3>
+          <p id="popupDescription"></p>
+        </div>
+
+        <div class="popup-reporter">
+          <h3>Reported By</h3>
+          <p id="popupReporter"></p>
+        </div>
+
+        <div class="popup-actions">
+          <button class="resolve-btn" type="button">Mark as Resolved</button>
+          <button class="delete-btn" type="button">Delete Item</button>
+        </div>
+      </div>
     </div>
 
 {% endblock %}
@@ -89,46 +161,78 @@
       const categoryFilter = document.getElementById("categoryFilter");
 
       function filterItems() {
-
-        // Get the search query and selected filters
         const query = searchInput.value.trim().toLowerCase();
         const selectedType = typeFilter.value.toLowerCase();
         const selectedCategory = categoryFilter.value.toLowerCase();
 
-        // Get all item rows from the table
         const rows = document.querySelectorAll("[data-item-row='true']");
 
-        // Check each row
         rows.forEach((row) => {
+          const itemName = row.dataset.name.toLowerCase();
+          const itemCategory = row.dataset.category.toLowerCase();
+          const itemType = row.dataset.status.toLowerCase();
 
-          // Get item details from the current row
-          const itemName = row.cells[0].textContent.toLowerCase();
-          const itemCategory = row.cells[1].textContent.toLowerCase();
-          const itemType = row.cells[2].textContent.toLowerCase();
-
-          // Check if the item matches the search and filters
           const matchesQuery = itemName.includes(query);
+          const matchesType = selectedType === "all" || itemType === selectedType;
+          const matchesCategory = selectedCategory === "all" || itemCategory === selectedCategory;
 
-          const matchesType =
-            selectedType === "all" || itemType === selectedType;
-
-          const matchesCategory =
-            selectedCategory === "all" || itemCategory === selectedCategory;
-
-          // Show or hide the row
           if (matchesQuery && matchesType && matchesCategory) {
             row.style.display = "";
           } else {
             row.style.display = "none";
           }
-
         });
       }
 
-      // Run filtering whenever the input or dropdowns change
       searchInput.addEventListener("input", filterItems);
       typeFilter.addEventListener("change", filterItems);
       categoryFilter.addEventListener("change", filterItems);
 
+      // Open popup and display the selected item's details
+      function openPopup(button) {
+        const row = button.closest("[data-item-row='true']");
+
+        document.getElementById("popupName").textContent = row.dataset.name;
+        document.getElementById("popupType").textContent = row.dataset.status + " Item";
+        document.getElementById("popupId").textContent = "Item ID: " + row.dataset.id;
+
+        document.getElementById("popupCategory").textContent = row.dataset.category;
+        document.getElementById("popupStatus").textContent = row.dataset.status;
+        document.getElementById("popupDate").textContent = row.dataset.date;
+        document.getElementById("popupLocation").textContent = row.dataset.location;
+        document.getElementById("popupDescription").textContent = row.dataset.description;
+        document.getElementById("popupReporter").textContent = row.dataset.reporter;
+
+        const popupImage = document.getElementById("popupImage");
+
+        if (row.dataset.image) {
+          popupImage.src = row.dataset.image;
+          popupImage.style.display = "block";
+        } else {
+          popupImage.removeAttribute("src");
+          popupImage.style.display = "none";
+        }
+
+        document.getElementById("itemPopup").style.display = "flex";
+      }
+
+      // Close popup
+      function closePopup() {
+        document.getElementById("itemPopup").style.display = "none";
+      }
+
+      // Close popup when clicking outside its content
+      document.getElementById("itemPopup").addEventListener("click", function(event) {
+        if (event.target === this) {
+          closePopup();
+        }
+      });
+
+      // Close popup with Escape key
+      document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+          closePopup();
+        }
+      });
     </script>
 {% endblock %}
