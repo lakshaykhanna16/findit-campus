@@ -1,6 +1,7 @@
 import os
 
 import click
+import cloudinary
 from dotenv import load_dotenv
 from flask import Flask
 from flask_login import LoginManager
@@ -13,6 +14,13 @@ from routes.claims import claims_bp
 from routes.items import items_bp
 
 load_dotenv()
+
+cloudinary.config(
+    cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME"),
+    api_key=os.getenv("CLOUDINARY_API_KEY"),
+    api_secret=os.getenv("CLOUDINARY_API_SECRET"),
+    secure=True
+)
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]

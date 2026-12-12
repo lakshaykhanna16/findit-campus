@@ -131,7 +131,7 @@ def edit_item(item_id):
         flash("Item updated successfully!", "success")
         return redirect(url_for("admin.admin_manage"))
 
-    return render_template("edit.html", item=item)
+    return render_template("admin/edit.html", item=item)
 
 
 @items_bp.route("/delete/<int:item_id>", methods=["POST"])

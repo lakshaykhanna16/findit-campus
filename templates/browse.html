@@ -126,7 +126,7 @@
                         <p class="date">Date: {{ item.date }}</p>
                         <p class="item-info">{{ item.description }}</p>
                         <div class="item-actions">
-
+                            {% if current_user.is_authenticated and current_user.role == "admin" %}
                             <a href="{{ url_for('items.edit_item', item_id=item.item_id) }}"
                             class="edit-btn">
                                 Edit
@@ -139,9 +139,13 @@
                                 <button type="submit" class="delete-btn">
                                     Delete
                                 </button>
-
                             </form>
-
+                            {% elif current_user.is_authenticated and item.status and item.status|lower == "found" %}
+                            <a href="{{ url_for('claims.claim_item', item_id=item.item_id) }}"
+                               class="claim-btn">
+                                Claim
+                            </a>
+                            {% endif %}
                         </div>
                     </div>
                 </div>

@@ -97,9 +97,28 @@ findit-campus/
 │   ├── __init__.py
 │   └── decorators.py       # Admin access decorator
 ├── templates/
+│   ├── base.html
+│   ├── browse.html
+│   ├── claim.html
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   ├── report.html
+│   └── admin/
+│       ├── claims.html
+│       ├── dashboard.html
+│       ├── edit.html
+│       └── manage.html
 ├── static/
+    ├── admin/
+    │   ├── admin.css
+    │   ├── claims.css
+    │   └── edit.css
+    ├── css/
+    ├── js/
+    └── images/
 ├── .env
-├── requirements.txt
+└── requirements.txt
 ```
 
 ## Team

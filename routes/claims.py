@@ -26,7 +26,8 @@ def claim_item(item_id):
     item = Item.query.get_or_404(item_id)
 
     if (
-        item.status != "Found"
+        not item.status
+        or item.status.strip().casefold() != "found"
         or item.report_status != "approved"
         or item.resolution_status != "active"
     ):
@@ -114,7 +115,7 @@ def claim_item(item_id):
 @admin_required
 def admin_claims():
     claims = Claim.query.order_by(Claim.created_at.desc()).all()
-    return render_template("claims.html", claims=claims)
+    return render_template("admin/claims.html", claims=claims)
 
 
 @claims_bp.route("/admin/claims/<int:claim_id>/review", methods=["POST"])

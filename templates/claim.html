@@ -1,0 +1,207 @@
+
+{% extends "base.html" %}
+
+{% block title %}FindIt | Claim Item{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/claims.css') }}" />
+{% endblock %}
+
+{% block content %}
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>
+            <b>FindIt</b>
+            <small>Campus Lost &amp; Found</small>
+        </span>
+    </div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('items.home') }}">Home</a>
+        <a href="{{ url_for('items.browse') }}" class="active">Browse Items</a>
+        <a href="{{ url_for('items.report') }}">Report Item</a>
+
+        {% if current_user.is_authenticated and current_user.role == "admin" %}
+            <a href="{{ url_for('admin.admin_dashboard') }}">Dashboard</a>
+        {% endif %}
+    </div>
+
+    {% if current_user.is_authenticated %}
+        <form method="POST" action="{{ url_for('auth.logout') }}" class="get-started-form">
+            <button type="submit" class="get-started">↪ Logout</button>
+        </form>
+    {% else %}
+        <a href="{{ url_for('auth.register') }}" class="get-started">👤 Get Started</a>
+    {% endif %}
+</nav>
+
+<main>
+
+    <!-- Hero -->
+    <section class="claim-hero">
+        <div class="claim-hero-text">
+            <p id="breadcrumb">
+                <a href="{{ url_for('items.home') }}">Home</a> /
+                <a href="{{ url_for('items.browse') }}">Browse Items</a> /
+                Claim Item
+            </p>
+
+            <h1>Claim Your <span>Belongings</span></h1>
+
+            <p>
+                Provide details to help us verify that this item belongs to you.
+                Our admin team will review your request.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="claim-content">
+
+        <form class="claim-form" method="POST" enctype="multipart/form-data">
+
+            <h2>Item Details</h2>
+            <p class="form-intro">You are submitting a claim for this found item.</p>
+
+            <div class="selected-item">
+                {% if item.image_filename %}
+                    <img src="{{ item.image_filename }}" alt="{{ item.item_name }}">
+                {% else %}
+                    <div class="no-image">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+                {% endif %}
+
+                <div>
+                    <h3>{{ item.item_name }}</h3>
+                    <p>Category: {{ item.category }}</p>
+                    <p>Location: {{ item.location or "Not specified" }}</p>
+                    <p>Status: {{ item.status }}</p>
+                </div>
+            </div>
+
+            <div class="form-divider"></div>
+
+            <h2>Your Claim Information</h2>
+            <p class="form-intro">
+                Answer the following questions so we can verify your ownership.
+            </p>
+
+            <label for="contact-phone">Contact Number *</label>
+            <input
+                type="tel"
+                id="contact-phone"
+                name="contact_phone"
+                placeholder="Enter your contact number"
+                maxlength="20"
+                required
+            >
+
+            <label for="lost-date">When did you lose this item? *</label>
+            <input
+                type="date"
+                id="lost-date"
+                name="lost_date"
+                required
+            >
+
+            <label for="lost-location">Where did you lose it? *</label>
+            <input
+                type="text"
+                id="lost-location"
+                name="lost_location"
+                placeholder="e.g. Library, Canteen, Classroom"
+                maxlength="200"
+                required
+            >
+
+            <label for="item-description">Describe the Item *</label>
+            <textarea
+                id="item-description"
+                name="item_description"
+                rows="4"
+                placeholder="Describe its appearance, brand, colour, size, etc."
+                required
+            ></textarea>
+
+            <label for="unique-identifiers">Unique Identifiers *</label>
+            <textarea
+                id="unique-identifiers"
+                name="unique_identifiers"
+                rows="3"
+                placeholder="Mention details only the actual owner would know."
+                required
+            ></textarea>
+
+            <label for="additional-info">Additional Information</label>
+            <textarea
+                id="additional-info"
+                name="additional_info"
+                rows="3"
+                placeholder="Any other information that may help verify your claim."
+            ></textarea>
+
+            <label for="evidence-image">Upload Supporting Evidence (Optional)</label>
+            <input
+                type="file"
+                id="evidence-image"
+                name="evidence_image"
+                accept="image/*"
+            >
+
+            <p class="upload-hint">
+                You can upload a photograph or other image that helps establish ownership.
+            </p>
+
+            <div class="claim-notice">
+                <i class="fa-solid fa-circle-info"></i>
+                <p>
+                    Submitting this form does not guarantee ownership.
+                    Your claim will be reviewed by an administrator.
+                </p>
+            </div>
+
+            <button type="submit" class="submit-claim">
+                Submit Claim
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <a href="{{ url_for('items.browse') }}" class="cancel-claim">
+                Cancel and go back
+            </a>
+
+        </form>
+
+        <!-- Sidebar -->
+        <aside class="claim-sidebar">
+
+            <div class="claim-card">
+                <h3><i class="fa-solid fa-shield-halved"></i> Verification Process</h3>
+                <p>Our team checks the information you provide before approving a claim.</p>
+            </div>
+
+            <div class="claim-card">
+                <h3><i class="fa-solid fa-lightbulb"></i> Helpful Tips</h3>
+                <ul>
+                    <li>Provide accurate details about the item.</li>
+                    <li>Mention unique marks or identifiers.</li>
+                    <li>Upload supporting evidence if available.</li>
+                    <li>Use a valid contact number.</li>
+                </ul>
+            </div>
+
+            <div class="claim-card claim-banner">
+                <i class="fa-solid fa-heart"></i>
+                <h3>Let's reunite you with your belongings!</h3>
+            </div>
+
+        </aside>
+
+    </section>
+
+</main>
+
+{% endblock %}

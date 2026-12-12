@@ -24,7 +24,7 @@ def admin_dashboard():
     )
 
     return render_template(
-        "dashboard.html",
+        "admin/dashboard.html",
         total_items=total_items,
         lost_items=lost_items,
         found_items=found_items,
@@ -38,7 +38,7 @@ def admin_dashboard():
 @admin_required
 def admin_manage():
     all_items = Item.query.order_by(Item.item_id.desc()).all()
-    return render_template("manage.html", all_items=all_items)
+    return render_template("admin/manage.html", all_items=all_items)
 
 
 @admin_bp.route("/admin/review-item/<int:item_id>", methods=["POST"])
