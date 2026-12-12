@@ -9,8 +9,7 @@ FindIT is a campus lost-and-found web app where students can report lost or foun
 - Browse reports with item details and photos.
 - Upload item photos to Cloudinary.
 - Admin dashboard with report totals and tools to edit or delete items.
-
-The claims page is currently a placeholder and does not yet process claims.
+- Submit item claims and review them through the admin dashboard.
 
 ## Tech Stack
 
@@ -85,25 +84,22 @@ Follow the prompts to set the admin name, email, and password. Admins can manage
 
 ```text
 findit-campus/
-├── app.py
-├── extensions.py
-├── models.py
-├── requirements.txt
+├── app.py                  # App configuration and startup
+├── extensions.py           # Database initialization
+├── models.py               # User, Item, and Claim models
+├── routes/
+│   ├── __init__.py
+│   ├── auth.py             # Register, login, and logout
+│   ├── items.py            # Browse, report, edit, and delete items
+│   ├── claims.py           # Submit and review claims
+│   └── admin.py            # Dashboard and item moderation
+├── utils/
+│   ├── __init__.py
+│   └── decorators.py       # Admin access decorator
 ├── templates/
-│   ├── base.html
-│   ├── browse.html
-│   ├── claims.html
-│   ├── dashboard.html
-│   ├── edit.html
-│   ├── index.html
-│   ├── login.html
-│   ├── manage.html
-│   ├── register.html
-│   └── report.html
-└── static/
-    ├── css/
-    ├── js/
-    └── images/
+├── static/
+├── .env
+├── requirements.txt
 ```
 
 ## Team

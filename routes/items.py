@@ -1,0 +1,145 @@
+from datetime import datetime
+
+import cloudinary.uploader
+from flask import (
+    Blueprint,
+    current_app,
+    flash,
+    redirect,
+    render_template,
+    request,
+    url_for,
+)
+from flask_login import current_user, login_required
+
+from extensions import db
+from models import Item
+from utils.decorators import admin_required
+
+items_bp = Blueprint("items", __name__)
+
+
+@items_bp.route("/")
+def home():
+    return render_template("index.html")
+
+
+@items_bp.route("/browse")
+def browse():
+    items = (
+        Item.query
+        .filter_by(
+            report_status="approved",
+            resolution_status="active"
+        )
+        .order_by(Item.item_id.desc())
+        .all()
+    )
+
+    return render_template("browse.html", items=items)
+
+
+@items_bp.route("/report", methods=["GET", "POST"])
+@login_required
+def report():
+    if request.method == "POST":
+        item_name = request.form.get("item_name", "").strip()
+        category = request.form.get("category", "").strip()
+        status = request.form.get("status", "").strip()
+        location = request.form.get("location", "").strip()
+        description = request.form.get("description", "").strip()
+        date_value = request.form.get("date", "")
+
+        if not all([
+            item_name,
+            category,
+            status,
+            location,
+            description,
+            date_value
+        ]):
+            flash("Please fill in all required fields.", "error")
+            return redirect(url_for("items.report"))
+
+        if status not in ["Lost", "Found"]:
+            flash("Please select a valid report type.", "error")
+            return redirect(url_for("items.report"))
+
+        try:
+            item_date = datetime.strptime(date_value, "%Y-%m-%d").date()
+        except ValueError:
+            flash("Please enter a valid date.", "error")
+            return redirect(url_for("items.report"))
+
+        new_item = Item(
+            item_name=item_name,
+            category=category,
+            status=status,
+            location=location,
+            date=item_date,
+            description=description,
+            reporter_id=current_user.user_id,
+            report_status="pending",
+            resolution_status="active"
+        )
+
+        try:
+            image = request.files.get("item_image")
+            if image and image.filename != "":
+                result = cloudinary.uploader.upload(image, folder="findit")
+                new_item.image_filename = result["secure_url"]
+
+            db.session.add(new_item)
+            db.session.commit()
+        except Exception:
+            db.session.rollback()
+            current_app.logger.exception("Item report submission failed.")
+            flash("Could not submit your report. Please try again.", "error")
+            return redirect(url_for("items.report"))
+
+        flash(
+            "Your report has been submitted and is waiting for admin approval.",
+            "success"
+        )
+        return redirect(url_for("items.browse"))
+
+    return render_template("report.html")
+
+
+@items_bp.route("/edit/<int:item_id>", methods=["GET", "POST"])
+@admin_required
+def edit_item(item_id):
+    item = Item.query.get_or_404(item_id)
+
+    if request.method == "POST":
+        item.item_name = request.form["item_name"]
+        item.category = request.form["category"]
+        item.status = request.form["status"]
+        item.location = request.form["location"]
+        item.date = datetime.strptime(
+            request.form["date"],
+            "%Y-%m-%d"
+        ).date()
+        item.description = request.form["description"]
+
+        image = request.files.get("item_image")
+        if image and image.filename != "":
+            result = cloudinary.uploader.upload(image, folder="findit")
+            item.image_filename = result["secure_url"]
+
+        db.session.commit()
+        flash("Item updated successfully!", "success")
+        return redirect(url_for("admin.admin_manage"))
+
+    return render_template("edit.html", item=item)
+
+
+@items_bp.route("/delete/<int:item_id>", methods=["POST"])
+@admin_required
+def delete_item(item_id):
+    item = Item.query.get_or_404(item_id)
+    db.session.delete(item)
+    db.session.commit()
+
+    flash("Item deleted successfully!", "success")
+    return redirect(url_for("admin.admin_manage"))

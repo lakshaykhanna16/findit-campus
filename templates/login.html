@@ -66,7 +66,7 @@
                 {% endwith %}
 
                 <!-- LOGIN FORM -->
-                <form method="POST" action="{{ url_for('login', next=request.args.get('next')) }}">
+                <form method="POST" action="{{ url_for('auth.login', next=request.args.get('next')) }}">
                     <div class="input-boxes">
                         <label for="email">Email Address</label>
 
@@ -108,7 +108,7 @@
 
                 <p>
                     Don't have an account?
-                    <a href="{{ url_for('register') }}">Create an account</a>
+                    <a href="{{ url_for('auth.register') }}">Create an account</a>
                 </p>
 
             </div>
