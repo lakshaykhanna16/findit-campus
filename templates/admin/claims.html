@@ -276,6 +276,7 @@
                                 action="{{ url_for('claims.review_claim', claim_id=claim.claim_id) }}"
                                 class="claim-review"
                             >
+                                <input type="hidden" name="csrf_token" value="{{ handover_csrf_token }}">
 
                                 <label for="notes-{{ claim.claim_id }}">
                                     Admin Notes
@@ -324,24 +325,46 @@
 
                             </form>
 
-                        {% elif claim.status == 'approved' %}
+                        {% endif %}
 
+                        {% if claim.status in ['approved', 'completed'] %}
+                            <section class="handover-admin-status">
+                                <h3>Handover code</h3>
+                                <p>
+                                    Status:
+                                    <strong>{{ handover_code_states.get(claim.claim_id, 'not_issued')|replace('_', ' ')|title }}</strong>
+                                </p>
+                                {% if claim.handover_code_expires_at and not claim.handover_code_used_at %}
+                                    <p>
+                                        Expires:
+                                        {{ claim.handover_code_expires_at.strftime('%d %b %Y, %I:%M %p UTC') }}
+                                    </p>
+                                {% endif %}
+                                {% if claim.handover_code_used_at %}
+                                    <p>
+                                        Redeemed:
+                                        {{ claim.handover_code_used_at.strftime('%d %b %Y, %I:%M %p UTC') }}
+                                    </p>
+                                {% endif %}
+                            </section>
+                        {% endif %}
+
+                        {% if claim.status == 'approved' and claim.item.report_status == 'approved' and claim.item.resolution_status == 'active' and claim.item.reporter_id and claim.item.status and claim.item.status|trim|lower == 'found' %}
                             <form
                                 method="POST"
-                                action="{{ url_for('claims.complete_claim', claim_id=claim.claim_id) }}"
-                                onsubmit="return confirm('Confirm that the item has been handed over to the claimant?');"
+                                action="{{ url_for('claims.regenerate_handover_code', claim_id=claim.claim_id) }}"
+                                class="handover-regenerate-form"
+                                data-handover-regenerate
                             >
-
-                                <button
-                                    type="submit"
-                                    class="claim-action-btn complete-btn"
-                                >
-                                    <i class="fa-solid fa-check-double"></i>
-                                    Mark Handover as Complete
+                                <input type="hidden" name="csrf_token" value="{{ handover_csrf_token }}">
+                                <button type="submit" class="claim-action-btn approve-btn" data-regenerate-submit>
+                                    {% if handover_code_states.get(claim.claim_id) == 'not_issued' %}
+                                        Generate Handover Code
+                                    {% else %}
+                                        Regenerate Handover Code
+                                    {% endif %}
                                 </button>
-
                             </form>
-
                         {% endif %}
 
                     </article>

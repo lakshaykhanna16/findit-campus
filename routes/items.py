@@ -25,6 +25,16 @@ def home():
     return render_template("index.html")
 
 
+@items_bp.route("/faq")
+def faq():
+    return render_template("faq.html")
+
+
+@items_bp.route("/contact")
+def contact():
+    return render_template("contact.html")
+
+
 @items_bp.route("/browse")
 def browse():
     search_query = request.args.get("q", "").strip()

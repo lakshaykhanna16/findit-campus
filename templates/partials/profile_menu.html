@@ -22,6 +22,9 @@
             <span>My Claims</span>
             <span class="profile-claim-count">{{ current_user.submitted_claims|length }}</span>
         </a>
+        <a class="profile-dropdown-link" href="{{ url_for('claims.finder_handover') }}">
+            <span>Verify Handover</span>
+        </a>
         <form method="POST" action="{{ url_for('auth.logout') }}">
             <button class="profile-logout" type="submit">Logout</button>
         </form>

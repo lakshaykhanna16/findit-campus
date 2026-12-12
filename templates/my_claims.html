@@ -20,9 +20,23 @@
         <a href="{{ url_for('items.home') }}">Home</a>
         <a href="{{ url_for('items.browse') }}">Browse Items</a>
         <a href="{{ url_for('items.report') }}">Report Item</a>
+        <a href="{{ url_for('items.contact') }}">Contact Us</a>
+        <a href="{{ url_for('items.faq') }}">FAQs</a>
+
+        {% if current_user.is_authenticated and current_user.role == "admin" %}
+            <a href="{{ url_for('admin.admin_dashboard') }}">Dashboard</a>
+        {% endif %}
     </div>
 
-    {% include "partials/profile_menu.html" %}
+    {% if current_user.is_authenticated and current_user.role != "admin" %}
+        {% include "partials/profile_menu.html" %}
+    {% elif current_user.is_authenticated %}
+        <form method="POST" action="{{ url_for('auth.logout') }}" class="get-started-form">
+            <button type="submit" class="get-started">↪ Logout</button>
+        </form>
+    {% else %}
+        <a href="{{ url_for('auth.register') }}" class="get-started">👤 Get Started</a>
+    {% endif %}
 </nav>
 
 <main class="my-claims-page">
@@ -67,15 +81,34 @@
                         {% elif claim.status == "pending" %}
                             <p>Your claim is awaiting administrator review.</p>
                         {% elif claim.status == "approved" %}
-                            <p>Your claim has been approved. Please coordinate with the administrator for handover.</p>
+                            <p>Your claim has been approved. Share the one-time code with the finder only after you have physically received the item.</p>
                         {% elif claim.status == "rejected" %}
                             <p>The provided details did not sufficiently establish ownership.</p>
                         {% elif claim.status == "completed" %}
-                            <p>The handover has been completed.</p>
+                            <p>The handover has been confirmed and this item is marked as completed.</p>
                         {% else %}
                             <p>Please update your claim with more information.</p>
                         {% endif %}
                     </div>
+
+                    {% if claim.status == "approved" and handover_code_states.get(claim.claim_id) == "active" and handover_codes.get(claim.claim_id) %}
+                        <section class="handover-code-card" aria-label="One-time handover code">
+                            <h3>One-time handover code</h3>
+                            <p>Share this code with the finder only after you have physically received the item.</p>
+                            <code class="handover-code-value">{{ handover_codes.get(claim.claim_id) }}</code>
+                            <p class="handover-expiry">
+                                Expires {{ claim.handover_code_expires_at.strftime('%d %b %Y, %I:%M %p UTC') }}.
+                            </p>
+                        </section>
+                    {% elif claim.status == "approved" and handover_code_states.get(claim.claim_id) == "expired" %}
+                        <p class="handover-code-notice">This code has expired. Ask the administrator to generate a new one.</p>
+                    {% elif claim.status == "approved" and handover_code_states.get(claim.claim_id) == "locked" %}
+                        <p class="handover-code-notice">This code is locked after too many attempts. Ask the administrator to generate a new one.</p>
+                    {% elif claim.status == "completed" and claim.handover_completed_at %}
+                        <p class="handover-code-notice">
+                            Completed {{ claim.handover_completed_at.strftime('%d %b %Y, %I:%M %p UTC') }}.
+                        </p>
+                    {% endif %}
 
                     {% if claim.status == "more_info" %}
                         <a

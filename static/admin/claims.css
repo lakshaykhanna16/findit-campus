@@ -197,6 +197,11 @@
     opacity: 0.88;
 }
 
+.claim-action-btn:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
 .admin-notes {
     margin-top: 17px;
     padding: 13px;
