@@ -516,7 +516,7 @@ class HandoverWorkflowTests(unittest.TestCase):
             data={
                 "item_name": "Calculator",
                 "category": "other",
-                "status": "Found",
+                "status": "found",
                 "location": "Lecture Hall",
                 "date": "2026-12-01",
                 "description": "Scientific calculator",
@@ -524,6 +524,7 @@ class HandoverWorkflowTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 302)
         item = Item.query.filter_by(item_name="Calculator").one()
+        self.assertEqual(item.status, "Found")
         self.assertEqual(item.report_status, "pending")
 
         admin_client = self._login(self.admin, self.app.test_client())

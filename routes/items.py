@@ -116,7 +116,7 @@ def report():
     if request.method == "POST":
         item_name = request.form.get("item_name", "").strip()
         category = request.form.get("category", "").strip()
-        status = request.form.get("status", "").strip()
+        status = request.form.get("status", "").strip().capitalize()
         location = request.form.get("location", "").strip()
         description = request.form.get("description", "").strip()
         date_value = request.form.get("date", "")
