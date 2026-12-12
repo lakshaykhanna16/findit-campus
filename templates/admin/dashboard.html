@@ -37,6 +37,10 @@
           <i class="fa-solid fa-cube"></i><span>Manage Items</span>
         </a>
 
+        <a href="{{ url_for('admin.admin_report_requests') }}" class="nav-link">
+          <i class="fa-solid fa-file-circle-check"></i><span>Report Requests</span>
+        </a>
+
         <a href="{{ url_for('claims.admin_claims') }}" class="nav-link">
           <i class="fa-solid fa-clipboard-check"></i><span>Claims &amp; Requests</span>
         </a>
@@ -159,6 +163,12 @@
             onclick="window.location.href='{{ url_for('claims.admin_claims') }}'">
             <i class="fa-solid fa-clipboard-check"></i>
             Review Claims →
+          </button>
+
+          <button type="button"
+            onclick="window.location.href='{{ url_for('admin.admin_report_requests') }}'">
+            <i class="fa-solid fa-file-circle-check"></i>
+            Review Report Requests ({{ pending_reports }} pending) →
           </button>
         </section>
 

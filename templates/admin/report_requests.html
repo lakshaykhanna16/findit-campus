@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}FindIt | Report Requests{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin/claims.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-main">
+    <aside class="admin-sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-location-dot"></i>
+            <span><b>FindIt</b><small>Campus Lost &amp; Found</small></span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('items.home') }}" class="nav-link">
+                <i class="fa-solid fa-house"></i><span>Visit Home</span>
+            </a>
+            <a href="{{ url_for('items.browse') }}" class="nav-link">
+                <i class="fa-solid fa-magnifying-glass"></i><span>Browse Items</span>
+            </a>
+            <a href="{{ url_for('items.report') }}" class="nav-link">
+                <i class="fa-solid fa-plus-circle"></i><span>Report an Item</span>
+            </a>
+            <a href="{{ url_for('admin.admin_dashboard') }}" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
+            </a>
+            <a href="{{ url_for('admin.admin_manage') }}" class="nav-link">
+                <i class="fa-solid fa-cube"></i><span>Manage Items</span>
+            </a>
+            <a href="{{ url_for('admin.admin_report_requests') }}" class="nav-link active">
+                <i class="fa-solid fa-file-circle-check"></i><span>Report Requests</span>
+            </a>
+            <a href="{{ url_for('claims.admin_claims') }}" class="nav-link">
+                <i class="fa-solid fa-clipboard-check"></i><span>Claims &amp; Requests</span>
+            </a>
+            <form method="POST" action="{{ url_for('auth.logout') }}" class="logout-form">
+                <button type="submit" class="nav-link logout-link logout-button">
+                    <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+                </button>
+            </form>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Helping campus belongings find their way home</p>
+            <i class="fa-regular fa-heart"></i>
+        </div>
+    </aside>
+
+    <main class="admin-content">
+        <div class="page-heading">
+            <h1>Report Requests</h1>
+            <p>Review lost and found item reports submitted by students.</p>
+        </div>
+
+        <section class="claims-summary">
+            <div class="claim-summary-card">
+                <p>Total Reports</p>
+                <h2>{{ reports|length }}</h2>
+            </div>
+            <div class="claim-summary-card">
+                <p>Pending Review</p>
+                <h2>{{ reports|selectattr('report_status', 'equalto', 'pending')|list|length }}</h2>
+            </div>
+            <div class="claim-summary-card">
+                <p>Approved</p>
+                <h2>{{ reports|selectattr('report_status', 'equalto', 'approved')|list|length }}</h2>
+            </div>
+            <div class="claim-summary-card">
+                <p>Rejected</p>
+                <h2>{{ reports|selectattr('report_status', 'equalto', 'rejected')|list|length }}</h2>
+            </div>
+        </section>
+
+        {% if reports %}
+            <section class="claim-list">
+                {% for item in reports %}
+                    <article class="claim-card">
+                        <div class="claim-card-header">
+                            <div>
+                                <h2>{{ item.item_name }}</h2>
+                                <p class="claim-id">Report #{{ item.item_id }}</p>
+                            </div>
+                            <span class="claim-status status-{{ item.report_status }}">
+                                {{ item.report_status.replace('_', ' ') }}
+                            </span>
+                        </div>
+
+                        <div class="claim-details-grid">
+                            <div class="claim-detail-section">
+                                <h3><i class="fa-solid fa-user"></i> Reporter</h3>
+                                <p><strong>Name:</strong> {{ item.reporter.name if item.reporter else 'Unavailable' }}</p>
+                                <p><strong>Email:</strong> {{ item.reporter.email if item.reporter else 'Unavailable' }}</p>
+                            </div>
+
+                            <div class="claim-detail-section">
+                                <h3><i class="fa-solid fa-box"></i> Item Details</h3>
+                                <p><strong>Type:</strong> {{ item.status }}</p>
+                                <p><strong>Category:</strong> {{ item.category }}</p>
+                                <p><strong>Location:</strong> {{ item.location or 'Not provided' }}</p>
+                                <p><strong>Item date:</strong> {{ item.date.strftime('%d %b %Y') if item.date else 'N/A' }}</p>
+                            </div>
+                        </div>
+
+                        <div class="claim-detail-section">
+                            <h3>Description</h3>
+                            <p>{{ item.description or 'No description provided.' }}</p>
+                        </div>
+
+                        {% if item.image_filename %}
+                            <div class="claim-evidence">
+                                <h3>Item Photo</h3>
+                                <a href="{{ item.image_filename }}" target="_blank" rel="noopener noreferrer">
+                                    <img src="{{ item.image_filename }}" alt="Photo of {{ item.item_name }}">
+                                </a>
+                            </div>
+                        {% endif %}
+
+                        {% if item.report_status == 'pending' %}
+                            <form method="POST"
+                                  action="{{ url_for('admin.review_item', item_id=item.item_id) }}"
+                                  class="claim-review">
+                                <p>Choose whether to publish this report.</p>
+                                <div class="claim-review-actions">
+                                    <button type="submit" name="action" value="approve"
+                                            class="claim-action-btn approve-btn">
+                                        <i class="fa-solid fa-check"></i> Approve Report
+                                    </button>
+                                    <button type="submit" name="action" value="reject"
+                                            class="claim-action-btn reject-btn"
+                                            onclick="return confirm('Are you sure you want to reject this report?');">
+                                        <i class="fa-solid fa-xmark"></i> Reject Report
+                                    </button>
+                                </div>
+                            </form>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </section>
+        {% else %}
+            <section class="empty-claims">
+                <i class="fa-regular fa-folder-open"></i>
+                <h2>No report requests yet</h2>
+                <p>New student item reports will appear here for review.</p>
+            </section>
+        {% endif %}
+    </main>
+</div>
+{% endblock %}

@@ -41,6 +41,13 @@ def admin_manage():
     return render_template("admin/manage.html", all_items=all_items)
 
 
+@admin_bp.route("/admin/report-requests")
+@admin_required
+def admin_report_requests():
+    reports = Item.query.order_by(Item.item_id.desc()).all()
+    return render_template("admin/report_requests.html", reports=reports)
+
+
 @admin_bp.route("/admin/review-item/<int:item_id>", methods=["POST"])
 @admin_required
 def review_item(item_id):
@@ -49,7 +56,7 @@ def review_item(item_id):
 
     if item.report_status != "pending":
         flash("This report has already been reviewed.", "error")
-        return redirect(url_for("admin.admin_manage"))
+        return redirect(url_for("admin.admin_report_requests"))
 
     if action == "approve":
         item.report_status = "approved"
@@ -63,4 +70,4 @@ def review_item(item_id):
         abort(400)
 
     db.session.commit()
-    return redirect(url_for("admin.admin_manage"))
+    return redirect(url_for("admin.admin_report_requests"))
