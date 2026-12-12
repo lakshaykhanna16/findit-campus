@@ -158,6 +158,30 @@
     margin-top: 7px;
 }
 
+#image-message {
+    margin-top: 8px;
+}
+
+#image-preview {
+    display: none;
+    width: 200px;
+    max-height: 220px;
+    margin-top: 10px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+#remove-image {
+    display: none;
+    margin-top: 10px;
+    padding: 8px 12px;
+    color: white;
+    background: #dc3545;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
 /* Notice */
 
 .claim-notice {

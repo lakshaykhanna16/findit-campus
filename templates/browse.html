@@ -27,7 +27,9 @@
         {% endif %}
       </div>
 
-      {% if current_user.is_authenticated %}
+      {% if current_user.is_authenticated and current_user.role != "admin" %}
+      {% include "partials/profile_menu.html" %}
+      {% elif current_user.is_authenticated %}
       <form method="POST" action="{{ url_for('auth.logout') }}" class="get-started-form">
         <button type="submit" class="get-started">↪ Logout</button>
       </form>
@@ -140,11 +142,21 @@
                                     Delete
                                 </button>
                             </form>
-                            {% elif current_user.is_authenticated and item.status and item.status|lower == "found" %}
-                            <a href="{{ url_for('claims.claim_item', item_id=item.item_id) }}"
-                               class="claim-btn">
-                                Claim
+                            {% elif current_user.is_authenticated and item.status and item.status|trim|lower == "found" and item.reporter_id != current_user.user_id %}
+                            {% set active_claim = active_claims_by_item.get(item.item_id) %}
+                            {% if active_claim %}
+                            <a href="{{ url_for('claims.my_claims') }}"
+                               class="claim-status-link status-{{ active_claim.status }}">
+                                {% if active_claim.status == "more_info" %}
+                                    More Info Required
+                                {% else %}
+                                    {{ active_claim.status|title }}
+                                {% endif %}
                             </a>
+                            {% else %}
+                            <a href="{{ url_for('claims.claim_item', item_id=item.item_id) }}"
+                               class="claim-btn">Claim</a>
+                            {% endif %}
                             {% endif %}
                         </div>
                     </div>

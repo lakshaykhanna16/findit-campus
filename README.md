@@ -102,6 +102,9 @@ findit-campus/
 │   ├── claim.html
 │   ├── index.html
 │   ├── login.html
+│   ├── my_claims.html
+│   ├── partials/
+│   │   └── profile_menu.html
 │   ├── register.html
 │   ├── report.html
 │   └── admin/
@@ -110,13 +113,15 @@ findit-campus/
 │       ├── edit.html
 │       └── manage.html
 ├── static/
-    ├── admin/
-    │   ├── admin.css
-    │   ├── claims.css
-    │   └── edit.css
-    ├── css/
-    ├── js/
-    └── images/
+│   ├── admin/
+│   │   ├── admin.css
+│   │   ├── claims.css
+│   │   └── edit.css
+│   ├── css/
+│   │   ├── my_claims.css
+│   │   └── profile_menu.css
+│   ├── js/
+│   └── images/
 ├── .env
 └── requirements.txt
 ```

@@ -13,7 +13,7 @@ from flask import (
 from flask_login import current_user, login_required
 
 from extensions import db
-from models import Item
+from models import Claim, Item
 from utils.decorators import admin_required
 
 items_bp = Blueprint("items", __name__)
@@ -36,7 +36,22 @@ def browse():
         .all()
     )
 
-    return render_template("browse.html", items=items)
+    active_claims_by_item = {}
+    if current_user.is_authenticated and current_user.role != "admin":
+        active_claims = Claim.query.filter(
+            Claim.claimant_id == current_user.user_id,
+            Claim.status.in_(["pending", "more_info", "approved"])
+        ).all()
+        active_claims_by_item = {
+            claim.item_id: claim
+            for claim in active_claims
+        }
+
+    return render_template(
+        "browse.html",
+        items=items,
+        active_claims_by_item=active_claims_by_item
+    )
 
 
 @items_bp.route("/report", methods=["GET", "POST"])
