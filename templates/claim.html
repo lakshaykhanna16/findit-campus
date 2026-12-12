@@ -20,21 +20,21 @@
     </div>
 
     <div class="nav-links">
-        <a href="{{ url_for('home') }}">Home</a>
-        <a href="{{ url_for('browse') }}" class="active">Browse Items</a>
-        <a href="{{ url_for('report') }}">Report Item</a>
+        <a href="{{ url_for('items.home') }}">Home</a>
+        <a href="{{ url_for('items.browse') }}" class="active">Browse Items</a>
+        <a href="{{ url_for('items.report') }}">Report Item</a>
 
         {% if current_user.is_authenticated and current_user.role == "admin" %}
-            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('admin.admin_dashboard') }}">Dashboard</a>
         {% endif %}
     </div>
 
     {% if current_user.is_authenticated %}
-        <form method="POST" action="{{ url_for('logout') }}" class="get-started-form">
+        <form method="POST" action="{{ url_for('auth.logout') }}" class="get-started-form">
             <button type="submit" class="get-started">↪ Logout</button>
         </form>
     {% else %}
-        <a href="{{ url_for('register') }}" class="get-started">👤 Get Started</a>
+        <a href="{{ url_for('auth.register') }}" class="get-started">👤 Get Started</a>
     {% endif %}
 </nav>
 
@@ -44,8 +44,8 @@
     <section class="claim-hero">
         <div class="claim-hero-text">
             <p id="breadcrumb">
-                <a href="{{ url_for('home') }}">Home</a> /
-                <a href="{{ url_for('browse') }}">Browse Items</a> /
+                <a href="{{ url_for('items.home') }}">Home</a> /
+                <a href="{{ url_for('items.browse') }}">Browse Items</a> /
                 Claim Item
             </p>
 
@@ -169,7 +169,7 @@
                 <i class="fa-solid fa-arrow-right"></i>
             </button>
 
-            <a href="{{ url_for('browse') }}" class="cancel-claim">
+            <a href="{{ url_for('items.browse') }}" class="cancel-claim">
                 Cancel and go back
             </a>
 

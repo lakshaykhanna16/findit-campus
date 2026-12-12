@@ -15,20 +15,20 @@
       </div>
 
       <div class="nav-links">
-        <a href="{{ url_for('home') }}" class="active">Home</a>
-        <a href="{{ url_for('browse') }}">Browse Items</a>
-        <a href="{{ url_for('report') }}">Report Item</a>
+        <a href="{{ url_for('items.home') }}" class="active">Home</a>
+        <a href="{{ url_for('items.browse') }}">Browse Items</a>
+        <a href="{{ url_for('items.report') }}">Report Item</a>
 
         {% if current_user.is_authenticated and current_user.role == "admin" %}
-            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('admin.admin_dashboard') }}">Dashboard</a>
         {% endif %}
       </div>
       {% if current_user.is_authenticated %}
-      <form method="POST" action="{{ url_for('logout') }}" class="get-started-form">
+      <form method="POST" action="{{ url_for('auth.logout') }}" class="get-started-form">
         <button type="submit" class="get-started">↪ Logout</button>
       </form>
       {% else %}
-      <a href="{{ url_for('register') }}" class="get-started">👤 Get Started</a>
+      <a href="{{ url_for('auth.register') }}" class="get-started">👤 Get Started</a>
       {% endif %}
     </nav>
 
@@ -170,7 +170,7 @@
                 reported. You can search by name, category, location, or date.
               </p>
               <span class="ws-box-label">
-                <a href="{{ url_for('browse') }}">
+                <a href="{{ url_for('items.browse') }}">
                   Go to Browse Items —></a
                 >
               </span>
@@ -197,7 +197,7 @@
                 class="ws-box-label"
                 style="background-color: rgb(59, 7, 204)"
               >
-                <a href="{{ url_for('report') }}"> Report Now —></a>
+                <a href="{{ url_for('items.report') }}"> Report Now —></a>
               </span>
             </div>
 
@@ -222,7 +222,7 @@
                 class="ws-box-label"
                 style="background-color: rgb(6, 126, 6)"
               >
-                <a href="{{ url_for('browse') }}"> View Items —></a>
+                <a href="{{ url_for('items.browse') }}"> View Items —></a>
               </span>
             </div>
 
