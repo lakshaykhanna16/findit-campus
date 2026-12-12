@@ -103,6 +103,81 @@
     line-height: 1.55;
 }
 
+.handover-code-card {
+    margin-top: 18px;
+    padding: 18px;
+    border: 1px solid #b8d7f8;
+    border-radius: 9px;
+    background: #eef6ff;
+}
+
+.handover-code-card h3 {
+    margin: 0 0 8px;
+    color: #12366d;
+    font-size: 16px;
+}
+
+.handover-code-card p,
+.handover-code-notice {
+    color: #526b89;
+    line-height: 1.55;
+}
+
+.handover-code-value {
+    display: inline-block;
+    margin: 5px 0;
+    padding: 8px 14px;
+    border-radius: 7px;
+    background: white;
+    color: #12366d;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+
+.handover-code-card .handover-expiry {
+    margin: 7px 0 0;
+    font-size: 13px;
+}
+
+.handover-verify-form {
+    display: grid;
+    justify-items: start;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.handover-verify-form label {
+    color: #12366d;
+    font-weight: 700;
+}
+
+.handover-verify-form input {
+    width: min(100%, 260px);
+    padding: 11px 12px;
+    border: 1px solid #b8cce3;
+    border-radius: 7px;
+    font: inherit;
+    letter-spacing: 0.12em;
+}
+
+.handover-verify-form small {
+    color: #526b89;
+    line-height: 1.5;
+}
+
+.handover-verify-form button:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
+.handover-code-notice {
+    margin-top: 18px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    background: #f4f8fd;
+}
+
 .update-claim-button,
 .my-claims-empty a {
     display: inline-block;
