@@ -101,3 +101,28 @@ if (browseFilterForm) {
         select.addEventListener('change', () => browseFilterForm.requestSubmit());
     });
 }
+
+document.querySelectorAll('[data-handover-form]').forEach((form) => {
+    form.addEventListener('submit', () => {
+        const submitButton = form.querySelector('[data-handover-submit]');
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = 'Verifying...';
+        }
+    });
+});
+
+document.querySelectorAll('[data-handover-regenerate]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+        if (!window.confirm('Regenerate this handover code? Any previous code will stop working.')) {
+            event.preventDefault();
+            return;
+        }
+
+        const submitButton = form.querySelector('[data-regenerate-submit]');
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = 'Regenerating...';
+        }
+    });
+});

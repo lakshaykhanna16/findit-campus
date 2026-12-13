@@ -137,6 +137,22 @@ class Claim(db.Model):
         nullable=True
     )
 
+    handover_code_hash = db.Column(
+        db.String(64),
+        unique=True,
+        nullable=True
+    )
+    handover_code_encrypted = db.Column(db.Text)
+    handover_code_expires_at = db.Column(db.DateTime(timezone=True))
+    handover_code_used_at = db.Column(db.DateTime(timezone=True))
+    handover_completed_at = db.Column(db.DateTime(timezone=True))
+    handover_attempt_count = db.Column(
+        db.Integer,
+        nullable=False,
+        default=0,
+        server_default="0"
+    )
+
     created_at = db.Column(
         db.DateTime,
         server_default=db.func.now()

@@ -317,26 +317,50 @@ endblock %} {% block extra_css %}
                 </p>
                 {% endif %}
               </div>
-            </div>
-
-            <!-- Evidence -->
-            {% if claim.evidence_image %}
-
-            <div class="claim-evidence">
-              <h3>Supporting Evidence</h3>
-
-              <a href="{{ claim.evidence_image }}" target="_blank">
-                <img
-                  src="{{ claim.evidence_image }}"
-                  alt="Claim supporting evidence"
-                />
-              </a>
-            </div>
-
-            {% endif %}
-
+ 
             <!-- Existing Admin Notes -->
             {% if claim.admin_notes %}
+                        {% endif %}
+
+                        {% if claim.status in ['approved', 'completed'] %}
+                            <section class="handover-admin-status">
+                                <h3>Handover code</h3>
+                                <p>
+                                    Status:
+                                    <strong>{{ handover_code_states.get(claim.claim_id, 'not_issued')|replace('_', ' ')|title }}</strong>
+                                </p>
+                                {% if claim.handover_code_expires_at and not claim.handover_code_used_at %}
+                                    <p>
+                                        Expires:
+                                        {{ claim.handover_code_expires_at.strftime('%d %b %Y, %I:%M %p UTC') }}
+                                    </p>
+                                {% endif %}
+                                {% if claim.handover_code_used_at %}
+                                    <p>
+                                        Redeemed:
+                                        {{ claim.handover_code_used_at.strftime('%d %b %Y, %I:%M %p UTC') }}
+                                    </p>
+                                {% endif %}
+                            </section>
+                        {% endif %}
+
+                        {% if claim.status == 'approved' and claim.item.report_status == 'approved' and claim.item.resolution_status == 'active' and claim.item.reporter_id and claim.item.status and claim.item.status|trim|lower == 'found' %}
+                            <form
+                                method="POST"
+                                action="{{ url_for('claims.regenerate_handover_code', claim_id=claim.claim_id) }}"
+                                class="handover-regenerate-form"
+                                data-handover-regenerate
+                            >
+                                <input type="hidden" name="csrf_token" value="{{ handover_csrf_token }}">
+                                <button type="submit" class="claim-action-btn approve-btn" data-regenerate-submit>
+                                    {% if handover_code_states.get(claim.claim_id) == 'not_issued' %}
+                                        Generate Handover Code
+                                    {% else %}
+                                        Regenerate Handover Code
+                                    {% endif %}
+                                </button>
+                            </form>
+                        {% endif %}
 
             <div class="admin-notes">
               <strong>Previous Admin Notes:</strong>

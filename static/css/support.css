@@ -1,0 +1,111 @@
+.support-page {
+    width: min(960px, calc(100% - 40px));
+    margin: 56px auto 72px;
+    color: #12366d;
+}
+
+.support-heading {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.support-heading h1 {
+    margin: 8px 0;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+.support-heading > p:last-child {
+    margin: 0;
+    color: #526b89;
+    line-height: 1.6;
+}
+
+.support-eyebrow {
+    margin: 0;
+    color: #0875ee;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.faq-list {
+    display: grid;
+    gap: 14px;
+}
+
+.faq-item,
+.contact-card {
+    padding: 22px 24px;
+    border: 1px solid #d5e2f2;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(18, 54, 109, 0.06);
+}
+
+.faq-item summary {
+    color: #12366d;
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.faq-item p {
+    margin: 14px 0 0;
+    color: #526b89;
+    line-height: 1.7;
+}
+
+.support-contact-note {
+    margin-top: 28px;
+    color: #526b89;
+    text-align: center;
+}
+
+.support-contact-note a,
+.contact-card a {
+    color: #0875ee;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 18px;
+}
+
+.contact-card {
+    min-width: 0;
+}
+
+.contact-card > i {
+    color: #0875ee;
+    font-size: 1.5rem;
+}
+
+.contact-card h2 {
+    margin: 16px 0 8px;
+    font-size: 1.2rem;
+}
+
+.contact-card p {
+    margin: 0 0 8px;
+    color: #526b89;
+}
+
+.contact-card a {
+    display: inline-block;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .support-page {
+        margin-top: 36px;
+    }
+
+    .faq-item,
+    .contact-card {
+        padding: 18px;
+    }
+}

@@ -80,6 +80,20 @@ flask --app app create-admin
 
 Follow the prompts to set the admin name, email, and password. Admins can manage item reports from the dashboard.
 
+### One-time handover codes
+
+Before deploying the handover-code workflow, run
+[`migrations/handover-code.sql`](migrations/handover-code.sql) once against the
+Neon PostgreSQL database (for example, in the Neon SQL Editor). `db.create_all()`
+creates missing tables but does not add these columns to an existing `claims`
+table. The migration only adds nullable code fields, an attempt counter, and a
+unique index; it does not remove or rewrite existing claim data.
+
+The application stores an HMAC hash for verification and an encrypted copy so
+the claimant can view the active code in My Claims. Both are protected using the
+configured `SECRET_KEY`; keep that key stable and private. Changing it
+invalidates active codes, which admins can then regenerate for approved claims.
+
 ## Project Structure
 
 ```text

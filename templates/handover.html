@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}FindIt | Verify Handover{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/my_claims.css') }}">
+{% endblock %}
+
+{% block content %}
+<nav class="navbar">
+    <div class="logo">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>
+            <b>FindIt</b>
+            <small>Campus Lost &amp; Found</small>
+        </span>
+    </div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('items.home') }}">Home</a>
+        <a href="{{ url_for('items.browse') }}">Browse Items</a>
+        <a href="{{ url_for('items.report') }}">Report Item</a>
+        <a href="{{ url_for('items.contact') }}">Contact Us</a>
+        <a href="{{ url_for('items.faq') }}">FAQs</a>
+        {% if current_user.is_authenticated and current_user.role == "admin" %}
+            <a href="{{ url_for('admin.admin_dashboard') }}">Dashboard</a>
+        {% endif %}
+    </div>
+
+    {% if current_user.is_authenticated and current_user.role != "admin" %}
+        {% include "partials/profile_menu.html" %}
+    {% elif current_user.is_authenticated %}
+        <form method="POST" action="{{ url_for('auth.logout') }}" class="get-started-form">
+            <button type="submit" class="get-started">↪ Logout</button>
+        </form>
+    {% else %}
+        <a href="{{ url_for('auth.register') }}" class="get-started">👤 Get Started</a>
+    {% endif %}
+</nav>
+
+<main class="my-claims-page">
+    <header class="my-claims-heading">
+        <h1>Verify Handover</h1>
+        <p>Enter the claimant’s code after you have handed the item to them.</p>
+    </header>
+
+    {% if claims %}
+        <section class="my-claims-list" aria-label="Claims for items you reported">
+            {% for claim in claims %}
+                <article class="my-claim-card">
+                    <div class="my-claim-heading">
+                        <div>
+                            <h2>{{ claim.item.item_name }}</h2>
+                            <p>Claim #{{ claim.claim_id }} · Claimant: {{ claim.claimant.name }}</p>
+                        </div>
+                        <span class="my-claim-status status-approved">Approved</span>
+                    </div>
+
+                    {% if handover_code_states.get(claim.claim_id) == "active" %}
+                        <p class="my-claim-message">
+                            Verify the claimant’s code only after they have physically received the item.
+                            A successful check completes the claim and resolves the item.
+                        </p>
+                        <form
+                            method="POST"
+                            action="{{ url_for('claims.verify_handover', claim_id=claim.claim_id) }}"
+                            class="handover-verify-form"
+                            data-handover-form
+                        >
+                            <input type="hidden" name="csrf_token" value="{{ handover_csrf_token }}">
+                            <label for="handover-code-{{ claim.claim_id }}">6-digit handover code</label>
+                            <input
+                                id="handover-code-{{ claim.claim_id }}"
+                                name="handover_code"
+                                type="text"
+                                inputmode="numeric"
+                                autocomplete="one-time-code"
+                                pattern="[0-9]{6}"
+                                minlength="6"
+                                maxlength="6"
+                                required
+                                aria-describedby="handover-help-{{ claim.claim_id }}"
+                            >
+                            <small id="handover-help-{{ claim.claim_id }}">
+                                Codes expire 48 hours after approval. Verification attempts are limited.
+                            </small>
+                            <button type="submit" class="update-claim-button" data-handover-submit>
+                                Verify Handover
+                            </button>
+                        </form>
+                    {% elif handover_code_states.get(claim.claim_id) == "expired" %}
+                        <p class="handover-code-notice">This code expired. Ask an administrator to regenerate it.</p>
+                    {% elif handover_code_states.get(claim.claim_id) == "locked" %}
+                        <p class="handover-code-notice">This code is locked after too many attempts. Ask an administrator to regenerate it.</p>
+                    {% else %}
+                        <p class="handover-code-notice">There is no active code for this claim.</p>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <section class="my-claims-empty">
+            <h2>No handovers to verify</h2>
+            <p>Approved claims for found items you reported will appear here.</p>
+        </section>
+    {% endif %}
+</main>
+{% endblock %}
