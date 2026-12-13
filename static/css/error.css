@@ -1,0 +1,56 @@
+
+/* 404 ERROR PAGE */
+
+.error-page {
+    min-height: 65vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    background: #f5f9ff;
+}
+
+.error-content {
+    max-width: 600px;
+}
+
+.error-content h1 {
+    font-size: 120px;
+    font-weight: 800;
+    color: #0875ee;
+    margin: 0;
+    line-height: 1;
+}
+
+.error-content h2 {
+    font-size: 30px;
+    color: #12366d;
+    margin: 20px 0 12px;
+}
+
+.error-content p {
+    font-size: 16px;
+    color: #52677f;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.error-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #0875ee;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.error-home-btn:hover {
+    background: #0560c7;
+    transform: translateY(-2px);
+}
