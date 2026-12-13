@@ -481,7 +481,12 @@ def update_claim(claim_id):
 @claims_bp.route("/admin/claims")
 @admin_required
 def admin_claims():
-    claims = Claim.query.order_by(Claim.created_at.desc()).all()
+    claims = (
+        Claim.query
+        .filter_by(status="pending")
+        .order_by(Claim.created_at.desc())
+        .all()
+    )
     return render_template(
         "admin/claims.html",
         claims=claims,

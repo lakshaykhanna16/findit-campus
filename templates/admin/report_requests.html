@@ -53,25 +53,13 @@
     <main class="admin-content">
         <div class="page-heading">
             <h1>Report Requests</h1>
-            <p>Review lost and found item reports submitted by students.</p>
+            <p>Review item reports awaiting approval.</p>
         </div>
 
         <section class="claims-summary">
             <div class="claim-summary-card">
-                <p>Total Reports</p>
+                <p>Pending Requests</p>
                 <h2>{{ reports|length }}</h2>
-            </div>
-            <div class="claim-summary-card">
-                <p>Pending Review</p>
-                <h2>{{ reports|selectattr('report_status', 'equalto', 'pending')|list|length }}</h2>
-            </div>
-            <div class="claim-summary-card">
-                <p>Approved</p>
-                <h2>{{ reports|selectattr('report_status', 'equalto', 'approved')|list|length }}</h2>
-            </div>
-            <div class="claim-summary-card">
-                <p>Rejected</p>
-                <h2>{{ reports|selectattr('report_status', 'equalto', 'rejected')|list|length }}</h2>
             </div>
         </section>
 

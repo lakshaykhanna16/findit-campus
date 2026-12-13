@@ -37,14 +37,27 @@ def admin_dashboard():
 @admin_bp.route("/admin/manage")
 @admin_required
 def admin_manage():
-    all_items = Item.query.order_by(Item.item_id.desc()).all()
-    return render_template("admin/manage.html", all_items=all_items)
+    browseable_items = (
+        Item.query
+        .filter_by(report_status="approved", resolution_status="active")
+        .order_by(Item.item_id.desc())
+        .all()
+    )
+    return render_template(
+        "admin/manage.html",
+        all_items=browseable_items
+    )
 
 
 @admin_bp.route("/admin/report-requests")
 @admin_required
 def admin_report_requests():
-    reports = Item.query.order_by(Item.item_id.desc()).all()
+    reports = (
+        Item.query
+        .filter_by(report_status="pending")
+        .order_by(Item.item_id.desc())
+        .all()
+    )
     return render_template("admin/report_requests.html", reports=reports)
 
 
