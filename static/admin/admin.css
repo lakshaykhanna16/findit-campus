@@ -508,17 +508,28 @@ body {
   margin-top: 25px;
 }
 
+.popup-actions a,
 .popup-actions button {
+  display: inline-block;
   padding: 11px 16px;
   border: none;
   border-radius: 7px;
   color: white;
   cursor: pointer;
   font-size: 13px;
+  text-decoration: none;
 }
 
-.resolve-btn {
-  background: #16804a;
+.popup-actions form {
+  margin: 0;
+}
+
+.popup-edit-btn {
+  background: #1767b1;
+}
+
+.popup-edit-btn:hover {
+  background: #12558f;
 }
 
 .delete-btn {
