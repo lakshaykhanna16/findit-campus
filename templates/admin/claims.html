@@ -319,9 +319,6 @@ endblock %} {% block extra_css %}
               </div>
  
             <!-- Existing Admin Notes -->
-            {% if claim.admin_notes %}
-                        {% endif %}
-
                         {% if claim.status in ['approved', 'completed'] %}
                             <section class="handover-admin-status">
                                 <h3>Handover code</h3>
@@ -362,11 +359,11 @@ endblock %} {% block extra_css %}
                             </form>
                         {% endif %}
 
+            {% if claim.admin_notes %}
             <div class="admin-notes">
               <strong>Previous Admin Notes:</strong>
               <p>{{ claim.admin_notes }}</p>
             </div>
-
             {% endif %}
 
             <!-- Review Actions -->

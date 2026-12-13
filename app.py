@@ -3,7 +3,7 @@ import os
 import click
 import cloudinary
 from dotenv import load_dotenv
-from flask import Flask
+from flask import Flask, render_template
 from flask_login import LoginManager
 
 from extensions import db
@@ -58,6 +58,11 @@ app.register_blueprint(auth_bp)
 app.register_blueprint(items_bp)
 app.register_blueprint(claims_bp)
 app.register_blueprint(admin_bp)
+
+
+@app.errorhandler(404)
+def page_not_found(error):
+    return render_template("error.html"), 404
 
 
 @app.cli.command("create-admin")

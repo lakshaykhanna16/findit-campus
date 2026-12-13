@@ -115,56 +115,6 @@
 
           <a href="{{ url_for('admin.admin_manage') }}">View All →</a>
         </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th>Category</th>
-                <th>Type</th>
-                <th>Date</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {% for item in recent_reports %}
-              <tr>
-                <td>{{ item.item_name }}</td>
-                <td>{{ item.category }}</td>
-                <td>{{ item.status }}</td>
-                <td>{{ item.date.strftime('%b %d, %Y') if item.date else 'N/A' }}</td>
-              </tr>
-              {% else %}
-              <tr>
-                <td colspan="4">No reports found.</td>
-              </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </section>
-
-        <section class="quick-actions">
-          <h2>Quick Actions</h2>
-
-          <button type="button"
-            onclick="window.location.href='{{ url_for('admin.admin_manage') }}'">
-            <i class="fa-solid fa-cube"></i>
-            View All Items →
-          </button>
-
-          <button type="button"
-            onclick="window.location.href='{{ url_for('claims.admin_claims') }}'">
-            <i class="fa-solid fa-clipboard-check"></i>
-            Review Claims →
-          </button>
-
-          <button type="button"
-            onclick="window.location.href='{{ url_for('admin.admin_report_requests') }}'">
-            <i class="fa-solid fa-file-circle-check"></i>
-            Review Report Requests ({{ pending_reports }} pending) →
-          </button>
-        </section>
-
-      </div>
 
         <table>
           <thead>
@@ -175,16 +125,13 @@
               <th>Date</th>
             </tr>
           </thead>
-
           <tbody>
             {% for item in recent_reports %}
             <tr>
               <td>{{ item.item_name }}</td>
               <td>{{ item.category }}</td>
               <td>{{ item.status }}</td>
-              <td>
-                {{ item.date.strftime('%b %d, %Y') if item.date else 'N/A' }}
-              </td>
+              <td>{{ item.date.strftime('%b %d, %Y') if item.date else 'N/A' }}</td>
             </tr>
             {% else %}
             <tr>
@@ -197,21 +144,26 @@
 
       <section class="quick-actions">
         <h2>Quick Actions</h2>
-
         <button
           type="button"
-          onclick="window.location.href=quot;{{ url_for('admin.admin_manage') }}quot;"
+          onclick="window.location.href='{{ url_for('admin.admin_manage') }}'"
         >
           <i class="fa-solid fa-cube"></i>
           View All Items →
         </button>
-
         <button
           type="button"
-          onclick="window.location.href='{{ url_for('claims.admin_claims')}}'"
+          onclick="window.location.href='{{ url_for('claims.admin_claims') }}'"
         >
           <i class="fa-solid fa-clipboard-check"></i>
           Review Claims →
+        </button>
+        <button
+          type="button"
+          onclick="window.location.href='{{ url_for('admin.admin_report_requests') }}'"
+        >
+          <i class="fa-solid fa-file-circle-check"></i>
+          Review Report Requests ({{ pending_reports }} pending) →
         </button>
       </section>
     </div>
