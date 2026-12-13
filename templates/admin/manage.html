@@ -25,7 +25,7 @@
       </aside>
 
       <main class="admin-content">
-        <div class="page-heading"><h1>Manage Items</h1><p>View and manage all reported lost and found items.</p></div>
+        <div class="page-heading"><h1>Manage Items</h1><p>View and manage items currently listed in Browse Items.</p></div>
 
         <div class="item">
           <input type="text" id="searchItem" placeholder="Search item by name..." />
@@ -44,7 +44,7 @@
         </div>
 
         <section class="items-table">
-          <h2>All Reported Items</h2>
+          <h2>Browse Items</h2>
 
           <table>
             <thead>
@@ -99,7 +99,7 @@
 
               {% else %}
               <tr>
-                <td colspan="5">No items have been reported yet.</td>
+                <td colspan="5">No items are currently listed in Browse Items.</td>
               </tr>
               {% endfor %}
             </tbody>

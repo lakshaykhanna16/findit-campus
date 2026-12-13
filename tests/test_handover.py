@@ -85,16 +85,22 @@ class HandoverWorkflowTests(unittest.TestCase):
         db.session.commit()
         return user
 
-    def _create_item(self, reporter=None, resolution_status="active"):
+    def _create_item(
+        self,
+        reporter=None,
+        resolution_status="active",
+        report_status="approved",
+        item_name="Blue Wallet",
+    ):
         item = Item(
-            item_name="Blue Wallet",
+            item_name=item_name,
             category="wallets",
             status="Found",
             location="Library",
             date=date(2026, 12, 1),
             description="Blue leather wallet",
             reporter_id=reporter.user_id if reporter else None,
-            report_status="approved",
+            report_status=report_status,
             resolution_status=resolution_status,
         )
         db.session.add(item)
@@ -568,6 +574,59 @@ class HandoverWorkflowTests(unittest.TestCase):
         self.assertEqual(response.status_code, 302)
         db.session.refresh(claim)
         self.assertEqual(claim.status, "more_info")
+
+    def test_admin_pages_only_show_browse_items_and_pending_requests(self):
+        self._create_item(item_name="Browseable Item")
+        self._create_item(
+            item_name="Unapproved Item",
+            report_status="pending",
+        )
+        self._create_item(
+            item_name="Resolved Item",
+            resolution_status="resolved",
+        )
+        self._create_item(
+            item_name="Rejected Report",
+            report_status="rejected",
+        )
+
+        admin_client = self._login(self.admin, self.app.test_client())
+
+        manage_page = admin_client.get("/admin/manage").get_data(as_text=True)
+        self.assertIn("Browseable Item", manage_page)
+        self.assertNotIn("Unapproved Item", manage_page)
+        self.assertNotIn("Resolved Item", manage_page)
+        self.assertNotIn("Rejected Report", manage_page)
+
+        reports_page = admin_client.get(
+            "/admin/report-requests"
+        ).get_data(as_text=True)
+        self.assertIn("Unapproved Item", reports_page)
+        self.assertNotIn("Browseable Item", reports_page)
+        self.assertNotIn("Rejected Report", reports_page)
+
+        browseable_item = Item.query.filter_by(
+            item_name="Browseable Item"
+        ).one()
+        pending_claim = self._create_claim(
+            item=browseable_item,
+            status="pending",
+        )
+        approved_claim = self._create_claim(
+            item=browseable_item,
+            status="approved",
+        )
+        more_info_claim = self._create_claim(
+            item=browseable_item,
+            status="more_info",
+        )
+
+        claims_page = admin_client.get(
+            "/admin/claims"
+        ).get_data(as_text=True)
+        self.assertIn(f"Claim #{pending_claim.claim_id}", claims_page)
+        self.assertNotIn(f"Claim #{approved_claim.claim_id}", claims_page)
+        self.assertNotIn(f"Claim #{more_info_claim.claim_id}", claims_page)
 
 
 if __name__ == "__main__":

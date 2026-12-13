@@ -89,7 +89,7 @@
 
         <div class="page-heading">
             <h1>Claims &amp; Requests</h1>
-            <p>Review ownership requests and manage item handovers.</p>
+            <p>Review ownership claims awaiting your decision.</p>
         </div>
 
 
@@ -97,23 +97,8 @@
         <section class="claims-summary">
 
             <div class="claim-summary-card">
-                <p>Total Claims</p>
+                <p>Pending Claims</p>
                 <h2>{{ claims|length }}</h2>
-            </div>
-
-            <div class="claim-summary-card">
-                <p>Pending Review</p>
-                <h2>{{ claims|selectattr('status', 'equalto', 'pending')|list|length }}</h2>
-            </div>
-
-            <div class="claim-summary-card">
-                <p>Approved</p>
-                <h2>{{ claims|selectattr('status', 'equalto', 'approved')|list|length }}</h2>
-            </div>
-
-            <div class="claim-summary-card">
-                <p>Completed</p>
-                <h2>{{ claims|selectattr('status', 'equalto', 'completed')|list|length }}</h2>
             </div>
 
         </section>
