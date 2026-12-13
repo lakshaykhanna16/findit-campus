@@ -1,169 +1,170 @@
+{% extends "base.html" %} {% block title %}FindIt | Admin Dashboard{% endblock
+%} {% block extra_css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='admin/admin.css') }}"
+/>
+{% endblock %} {% block content %}
+<div class="admin-main">
+  <aside class="admin-sidebar">
+    <div class="logo">
+      <i class="fa-solid fa-location-dot"></i>
+      <span><b>FindIt</b><small>Campus Lost &amp; Found</small></span>
+    </div>
 
-{% extends "base.html" %}
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('items.home') }}" class="nav-link">
+        <i class="fa-solid fa-house"></i><span>Visit Home</span>
+      </a>
 
-{% block title %}FindIt | Admin Dashboard{% endblock %}
+      <a href="{{ url_for('items.browse') }}" class="nav-link">
+        <i class="fa-solid fa-magnifying-glass"></i><span>Browse Items</span>
+      </a>
 
-{% block extra_css %}
-  <link rel="stylesheet" href="{{ url_for('static', filename='admin/admin.css') }}">
-{% endblock %}
+      <a href="{{ url_for('items.report') }}" class="nav-link">
+        <i class="fa-solid fa-plus-circle"></i><span>Report an Item</span>
+      </a>
 
-{% block content %}
-  <div class="admin-main">
+      <a href="{{ url_for('admin.admin_dashboard') }}" class="nav-link active">
+        <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
+      </a>
 
-    <aside class="admin-sidebar">
-      <div class="logo">
-        <i class="fa-solid fa-location-dot"></i>
-        <span><b>FindIt</b><small>Campus Lost &amp; Found</small></span>
+      <a href="{{ url_for('admin.admin_manage') }}" class="nav-link">
+        <i class="fa-solid fa-cube"></i><span>Manage Items</span>
+      </a>
+
+      <a href="{{ url_for('claims.admin_claims') }}" class="nav-link">
+        <i class="fa-solid fa-clipboard-check"></i
+        ><span>Claims &amp; Requests</span>
+      </a>
+
+      <form
+        method="POST"
+        action="{{ url_for('auth.logout') }}"
+        class="logout-form"
+      >
+        <button type="submit" class="nav-link logout-link logout-button">
+          <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+        </button>
+      </form>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p>Helping campus belongings find their way home</p>
+      <i class="fa-regular fa-heart"></i>
+    </div>
+  </aside>
+
+  <main class="admin-content">
+    <div class="page-heading">
+      <h1>Admin Dashboard</h1>
+      <p>Welcome back! Here's what's happening with FindIt.</p>
+    </div>
+
+    <!-- Dashboard statistics -->
+    <div class="grid">
+      <div class="grid-card">
+        <div class="grid-icon total-icon">
+          <i class="fa-solid fa-cube"></i>
+        </div>
+        <div class="grid-info">
+          <h3>Total Items</h3>
+          <h2>{{ total_items }}</h2>
+        </div>
       </div>
 
-      <nav class="sidebar-nav">
-        <a href="{{ url_for('items.home') }}" class="nav-link">
-          <i class="fa-solid fa-house"></i><span>Visit Home</span>
-        </a>
-
-        <a href="{{ url_for('items.browse') }}" class="nav-link">
-          <i class="fa-solid fa-magnifying-glass"></i><span>Browse Items</span>
-        </a>
-
-        <a href="{{ url_for('items.report') }}" class="nav-link">
-          <i class="fa-solid fa-plus-circle"></i><span>Report an Item</span>
-        </a>
-
-        <a href="{{ url_for('admin.admin_dashboard') }}" class="nav-link active">
-          <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
-        </a>
-
-        <a href="{{ url_for('admin.admin_manage') }}" class="nav-link">
-          <i class="fa-solid fa-cube"></i><span>Manage Items</span>
-        </a>
-
-        <a href="{{ url_for('claims.admin_claims') }}" class="nav-link">
-          <i class="fa-solid fa-clipboard-check"></i><span>Claims &amp; Requests</span>
-        </a>
-
-        <form method="POST" action="{{ url_for('auth.logout') }}" class="logout-form">
-          <button type="submit" class="nav-link logout-link logout-button">
-            <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
-          </button>
-        </form>
-      </nav>
-
-      <div class="sidebar-footer">
-        <p>Helping campus belongings find their way home</p>
-        <i class="fa-regular fa-heart"></i>
-      </div>
-    </aside>
-
-    <main class="admin-content">
-
-      <div class="page-heading">
-        <h1>Admin Dashboard</h1>
-        <p>Welcome back! Here's what's happening with FindIt.</p>
+      <div class="grid-card">
+        <div class="grid-icon lost-icon">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div class="grid-info">
+          <h3>Lost Items</h3>
+          <h2>{{ lost_items }}</h2>
+        </div>
       </div>
 
-      <!-- Dashboard statistics -->
-      <div class="grid">
+      <div class="grid-card">
+        <div class="grid-icon found-icon">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <div class="grid-info">
+          <h3>Found Items</h3>
+          <h2>{{ found_items }}</h2>
+        </div>
+      </div>
 
-        <div class="grid-card">
-          <div class="grid-icon total-icon">
-            <i class="fa-solid fa-cube"></i>
+      <div class="grid-card">
+        <div class="grid-icon pending-icon">
+          <i class="fa-solid fa-clock"></i>
+        </div>
+        <div class="grid-info">
+          <h3>Pending Claims</h3>
+          <h2>{{ pending_claims }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent reports and quick actions -->
+    <div class="dashboard-bottom">
+      <section class="reports">
+        <div class="heading">
+          <div>
+            <h2>Recent Reports</h2>
+            <p>Latest lost and found submissions</p>
           </div>
-          <div class="grid-info">
-            <h3>Total Items</h3>
-            <h2>{{ total_items }}</h2>
-          </div>
+
+          <a href="{{ url_for('admin.admin_manage') }}">View All →</a>
         </div>
 
-        <div class="grid-card">
-          <div class="grid-icon lost-icon">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-          </div>
-          <div class="grid-info">
-            <h3>Lost Items</h3>
-            <h2>{{ lost_items }}</h2>
-          </div>
-        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th>Date</th>
+            </tr>
+          </thead>
 
-        <div class="grid-card">
-          <div class="grid-icon found-icon">
-            <i class="fa-solid fa-check"></i>
-          </div>
-          <div class="grid-info">
-            <h3>Found Items</h3>
-            <h2>{{ found_items }}</h2>
-          </div>
-        </div>
+          <tbody>
+            {% for item in recent_reports %}
+            <tr>
+              <td>{{ item.item_name }}</td>
+              <td>{{ item.category }}</td>
+              <td>{{ item.status }}</td>
+              <td>
+                {{ item.date.strftime('%b %d, %Y') if item.date else 'N/A' }}
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="4">No reports found.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
 
-        <div class="grid-card">
-          <div class="grid-icon pending-icon">
-            <i class="fa-regular fa-clock"></i>
-          </div>
-          <div class="grid-info">
-            <h3>Pending Claims</h3>
-            <h2>{{ pending_claims }}</h2>
-          </div>
-        </div>
+      <section class="quick-actions">
+        <h2>Quick Actions</h2>
 
-      </div>
+        <button
+          type="button"
+          onclick="window.location.href=quot;{{ url_for('admin.admin_manage') }}quot;"
+        >
+          <i class="fa-solid fa-cube"></i>
+          View All Items →
+        </button>
 
-      <!-- Recent reports and quick actions -->
-      <div class="dashboard-bottom">
-
-        <section class="reports">
-          <div class="heading">
-            <div>
-              <h2>Recent Reports</h2>
-              <p>Latest lost and found submissions</p>
-            </div>
-
-            <a href="{{ url_for('admin.admin_manage') }}">View All →</a>
-          </div>
-
-          <table>
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th>Category</th>
-                <th>Type</th>
-                <th>Date</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {% for item in recent_reports %}
-              <tr>
-                <td>{{ item.item_name }}</td>
-                <td>{{ item.category }}</td>
-                <td>{{ item.status }}</td>
-                <td>{{ item.date.strftime('%b %d, %Y') if item.date else 'N/A' }}</td>
-              </tr>
-              {% else %}
-              <tr>
-                <td colspan="4">No reports found.</td>
-              </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </section>
-
-        <section class="quick-actions">
-          <h2>Quick Actions</h2>
-
-          <button type="button"
-            onclick="window.location.href='{{ url_for('admin.admin_manage') }}'">
-            <i class="fa-solid fa-cube"></i>
-            View All Items →
-          </button>
-
-          <button type="button"
-            onclick="window.location.href='{{ url_for('claims.admin_claims') }}'">
-            <i class="fa-solid fa-clipboard-check"></i>
-            Review Claims →
-          </button>
-        </section>
-
-      </div>
-
-    </main>
-  </div>
+        <button
+          type="button"
+          onclick="window.location.href='{{ url_for('claims.admin_claims')}}'"
+        >
+          <i class="fa-solid fa-clipboard-check"></i>
+          Review Claims →
+        </button>
+      </section>
+    </div>
+  </main>
+</div>
 {% endblock %}

@@ -171,11 +171,11 @@ body {
 /* DASHBOARD */
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  margin-top: 40px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  width: 100%;
+  margin-top: 30px;
 }
-
 .grid-card {
   display: flex;
   align-items: center;
@@ -194,7 +194,10 @@ body {
   justify-content: center;
   align-items: center;
   font-size: 27px;
-  color: #ffffff;
+}
+
+.grid-icon i {
+  color: white;
 }
 
 .total-icon {
@@ -211,7 +214,7 @@ body {
 
 .pending-icon {
   background-color: #f5b94f;
-  color: #402b0b;
+  width: 85px;
 }
 
 .grid-info h3 {
@@ -316,14 +319,16 @@ body {
   border: none;
   border-radius: 10px;
   background: #174b78;
-  color: white;
   cursor: pointer;
   text-align: left;
-  font-size: 14px;
+  font-size: 18px;
+  color: white;
 }
 
 .quick-actions button i {
   margin-right: 8px;
+  color: white;
+  font-size: 22px;
 }
 
 /* MANAGE ITEMS */
@@ -519,7 +524,6 @@ body {
 .delete-btn {
   background: #c0392b;
 }
-
 
 /* Dashboard layout fixes */
 .grid {
